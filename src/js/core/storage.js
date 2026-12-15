@@ -4,6 +4,7 @@
 import { CAT_LABEL, STORAGE_KEY } from './config.js';
 import { isDateKey, monthKey, shiftMonth, todayKey } from './date.js';
 import { uid } from './id.js';
+import { normalizeProfile } from './profile.js';
 
 export function fresh() {
   const t = todayKey();
@@ -16,7 +17,23 @@ export function fresh() {
       streak: 0,
       longestStreak: 0,
       lastProcessedMonth: shiftMonth(monthKey(t), -1)
-    }
+    },
+    learning: {
+      pre: null,
+      post: null,
+      lessons: {},
+      lastShownDate: null,
+      preInviteDismissedAt: null
+    },
+    notif: {
+      enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+      hpThresholds: [50, 20, 0],
+      reminderTime: '20:00',
+      shown: {},
+      last: null
+    },
+    quests: { claims: [] },
+    profile: null
   };
 }
 
@@ -25,6 +42,85 @@ export function normalize(raw) {
   if (!raw || typeof raw !== 'object') return base;
   const s = raw.settings || {};
   const g = raw.game || {};
+  const l = raw.learning;
+
+  const defaultLearning = {
+    pre: null,
+    post: null,
+    lessons: {},
+    lastShownDate: null,
+    preInviteDismissedAt: null
+  };
+
+  let learning;
+  if (!l || typeof l !== 'object' || Array.isArray(l)) {
+    /* learning tidak ada (backup lama) atau rusak → isi default. */
+    learning = { ...defaultLearning };
+  } else {
+    /* Reset hanya bagian yang rusak. Transaksi, budget, dan game utuh.
+       Id materi yang tidak dikenal dibiarkan, tidak bikin error. */
+    const pre =
+      l.pre && typeof l.pre === 'object' && !Array.isArray(l.pre) ? l.pre : null;
+    const post =
+      l.post && typeof l.post === 'object' && !Array.isArray(l.post) ? l.post : null;
+    const lessons =
+      l.lessons && typeof l.lessons === 'object' && !Array.isArray(l.lessons)
+        ? l.lessons
+        : {};
+    const lastShownDate =
+      typeof l.lastShownDate === 'string' || l.lastShownDate === null
+        ? l.lastShownDate
+        : null;
+    const preInviteDismissedAt =
+      typeof l.preInviteDismissedAt === 'string' || l.preInviteDismissedAt === null
+        ? l.preInviteDismissedAt
+        : null;
+    learning = { pre, post, lessons, lastShownDate, preInviteDismissedAt };
+  }
+
+  const defaultNotif = {
+    enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+    hpThresholds: [50, 20, 0],
+    reminderTime: '20:00',
+    shown: {},
+    last: null
+  };
+  const n = raw.notif;
+  let notif;
+  if (!n || typeof n !== 'object' || Array.isArray(n)) {
+    /* notif tidak ada (backup lama) atau rusak → isi default. */
+    notif = { ...defaultNotif };
+  } else {
+    /* Reset hanya bagian yang rusak. Data lain utuh. */
+    const enabled =
+      n.enabled && typeof n.enabled === 'object' && !Array.isArray(n.enabled)
+        ? n.enabled
+        : { ...defaultNotif.enabled };
+    const hpThresholds =
+      Array.isArray(n.hpThresholds) && n.hpThresholds.every((v) => typeof v === 'number')
+        ? [...n.hpThresholds]
+        : [...defaultNotif.hpThresholds];
+    const reminderTime = typeof n.reminderTime === 'string' ? n.reminderTime : defaultNotif.reminderTime;
+    const shown =
+      n.shown && typeof n.shown === 'object' && !Array.isArray(n.shown) ? n.shown : {};
+    const last =
+      n.last && typeof n.last === 'object' && !Array.isArray(n.last) ? n.last : null;
+    notif = { enabled, hpThresholds, reminderTime, shown, last };
+  }
+
+  const defaultQuests = { claims: [] };
+  const q = raw.quests;
+  let quests;
+  if (!q || typeof q !== 'object' || Array.isArray(q)) {
+    /* quests tidak ada (backup lama) atau rusak → isi default. */
+    quests = { ...defaultQuests };
+  } else {
+    const claims = Array.isArray(q.claims) ? q.claims : [];
+    quests = { claims };
+  }
+
+  /* profile tidak ada (backup lama) atau rusak → null; bagian lain utuh. */
+  const profile = normalizeProfile(raw.profile);
 
   const budgets = {};
   if (s.budgets && typeof s.budgets === 'object') {
@@ -67,7 +163,11 @@ export function normalize(raw) {
       lastProcessedMonth: /^\d{4}-\d{2}$/.test(g.lastProcessedMonth)
         ? g.lastProcessedMonth
         : shiftMonth(monthKey(base.settings.startDate), -1)
-    }
+    },
+    learning,
+    notif,
+    quests,
+    profile
   };
 }
 

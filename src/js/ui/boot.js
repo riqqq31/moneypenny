@@ -6,13 +6,13 @@ import { APP_NAME } from '../core/config.js';
 import { commit } from '../core/store.js';
 
 /**
- * @param {{ page: 'board' | 'add' | 'week', title?: string }} options
+ * @param {{ page: 'board' | 'add' | 'week' | 'belajar' | 'settings', title?: string }} options
  */
 export function boot({ page, title }) {
   document.body.classList.add(`page-${page}`);
   /* Also on <html> so page-level scroll reserves can key off it. */
   document.documentElement.classList.add(`page-${page}`);
-  document.title = title ? `${title} — ${APP_NAME}` : `${APP_NAME} — monthly budget as hit points`;
+  document.title = title ? `${title} — ${APP_NAME}` : `${APP_NAME} — budget bulanan sebagai HP`;
 
   document.querySelectorAll('[data-app-name]').forEach((node) => {
     node.textContent = APP_NAME;

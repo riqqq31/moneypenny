@@ -1,6 +1,6 @@
 # Architecture
 
-Budget HP is three static pages sharing one small component library. There is no
+Budget HP is five static pages sharing one small component library. There is no
 framework and no backend: the browser holds the data, and the build only bundles
 what is already plain JavaScript and CSS.
 
@@ -10,12 +10,14 @@ what is already plain JavaScript and CSS.
 | --- | --- | --- |
 | Pages | `src/js/pages/*.js` | Vite entry points. Boot the page, read the URL, render, wire navigation. |
 | Components | `src/js/components/**` | Render one piece of UI and report back through callbacks. No routing. |
+| Content | `src/js/content/**` | Lesson bodies and quiz items sourced from journal articles; coach tips placeholder. Imports nothing. |
 | UI helpers | `src/js/ui/**` | DOM access, announcements, page boot, query-string helpers. |
-| Core | `src/js/core/**` | Constants, dates, formatting, storage validation, game rules, the store. |
+| Core | `src/js/core/**` | Constants, dates, formatting, storage validation, pure feature rules, the store. |
 | Styles | `src/css/**` | Tokens, base, layout, one file per component, responsive rules last. |
 
 Dependencies point downward only: pages import components, components import
-core and ui, core imports nothing from the UI.
+core and ui, core imports nothing from the UI. `core/rules.js` and the other rule
+modules never import the store; they take the ledger and dates as arguments.
 
 ## Data flow
 
@@ -52,6 +54,8 @@ and the "just added" highlight all live in the URL or in a page-local variable.
 | `index.html` | `added`, `deleted`, `#budget` | `added` highlights a line and announces it, then is consumed. |
 | `add.html` | `id`, `from=week`, `day` | `id` opens the edit mode; `from=week` returns to the week page after saving. |
 | `week.html` | `day` | Rewritten with `replaceState` when another day is selected. |
+| `belajar.html` | `id`, `quiz=pre\|post`, `tool=cicilan` | `id` opens a lesson, `quiz` runs a test, `tool=cicilan` opens the simulator; no params shows the lesson list. |
+| `settings.html` | — | Notification toggles, HP thresholds, reminder time, and `.ics` download. |
 
 Links are relative (`add.html`, `index.html#budget`) so the same build works at a
 domain root and under a GitHub Pages project path.
@@ -75,14 +79,53 @@ One key, `budget-hp.v1`, holding:
       "createdAt": 1763270400000
     }
   ],
-  "game": { "xp": 120, "streak": 2, "longestStreak": 3, "lastProcessedMonth": "2026-10" }
+  "game": { "xp": 120, "streak": 2, "longestStreak": 3, "lastProcessedMonth": "2026-10" },
+  "learning": {
+    "pre": null,
+    "post": null,
+    "lessons": {},
+    "lastShownDate": null,
+    "preInviteDismissedAt": null
+  },
+  "notif": {
+    "enabled": { "hp": true, "jatah": true, "streak": true, "akhir-bulan": true, "review": true, "quest": true, "harian": true },
+    "hpThresholds": [50, 20, 0],
+    "reminderTime": "20:00",
+    "shown": {},
+    "last": null
+  },
+  "quests": { "claims": [] },
+  "profile": null
 }
 ```
 
 `core/storage.js#normalize` is the only place that trusts imported data. It
-validates months, transactions and counters, and falls back to `fresh()` for a
-malformed file. The export format is the same object, so old backups keep
+validates months, transactions and counters, and produces defaults when the file
+is missing or malformed. The optional `learning`, `notif`, `quests`, and
+`profile` blocks are added with safe defaults for old backups; a corrupted block
+is reset on its own, so transactions, budgets, game data, and the other blocks
+are never lost. The export format is the same object, so old backups keep
 working.
+
+## Feature rules
+
+All rule modules in `src/js/core/` are pure and testable in Node:
+
+- `rules.js`: HP, monthly XP, levels, daily allowance, and monthly scoring.
+- `literacy.js`: pre/post-test score, literacy level, post-test requirements,
+  contextual lesson triggers, and cooldowns. Constants live in `config.js`.
+- `notices.js`: in-app notification priority, cooldowns, and message text
+  (no currency amounts).
+- `quests.js`: weekly quest status and XP claims (Monday–Sunday, 5 XP, at most
+  two XP claims per week).
+- `coach.js`: 28-day Regret Coach insights from tagged transactions only; tips
+  come from `content/coach.js` and are marked placeholder.
+- `simulator.js`: flat-rate installment math with validation; never stored.
+- `profile.js`: profile normalization and lesson ordering.
+- `ics.js`: daily calendar reminder file builder.
+
+Regret Coach and the simulator do not persist anything. Lesson and quiz content
+is sourced from the journal articles in `materi/`; coach tips remain placeholders.
 
 ## Game rules
 
@@ -117,15 +160,20 @@ draw, return nothing. Add the markup to `index.html` and the CSS to
 Tokens are plain custom properties in `tokens.css`. Component files follow the
 markup order, and all media queries live in `responsive.css` so breakpoints can
 be reviewed together. Page-specific layout is keyed on `body.page-board`,
-`body.page-add` and `body.page-week`.
+`body.page-add`, `body.page-week`, `body.page-belajar`, and `body.page-settings`.
+The nav tabs stay visible on desktop and become a two-column control below 720px.
 
 ## Testing
 
 `npm test` runs `node --test` against the pure modules: date math, formatting,
-rules and storage normalization. Components are thin DOM writers, so they are
-covered end to end instead: `npm run test:smoke` drives the built site in
-headless Chrome/Edge with CDP (board render, add, edit, delete, week selection,
-mobile layout, console errors) and writes screenshots to `tooling/smoke/output/`.
+game rules, storage normalization, literacy rules, notifications, `.ics` output,
+quests, Regret Coach, simulator, and profile ordering. Components are thin DOM
+writers, so they are covered end to end instead: `npm run test:smoke` drives the
+built site in headless Chrome/Edge with CDP (board render, add, edit, delete,
+week selection, settings saves, quest claims, Regret Coach, profile onboarding
+and lesson order, simulator, paylater link, legacy backup import through the
+file input, 320/390/1024/1280 layouts, and console errors) and writes
+screenshots to `tooling/smoke/output/`.
 
 ## Conventions
 

@@ -10,7 +10,7 @@ export function renderFooterMeta() {
   const host = $('foot-meta');
   if (!host) return;
   const mk = monthKey(todayKey());
-  host.textContent = monthShort(mk) + ' ' + mk.slice(0, 4) + ' · ' + daysInMonth(mk) + ' DAYS';
+  host.textContent = monthShort(mk) + ' ' + mk.slice(0, 4) + ' · ' + daysInMonth(mk) + ' HARI';
 }
 
 export function renderBudget() {
@@ -34,7 +34,7 @@ export function renderBudget() {
   if (!meta) return;
 
   if (b === null) {
-    meta.textContent = 'No budget for ' + monthLabel(mk) + '. Nothing earns XP until it is set.';
+    meta.textContent = 'Belum ada budget untuk ' + monthLabel(mk) + '. Tidak ada XP sampai diatur.';
     return;
   }
 
@@ -43,10 +43,10 @@ export function renderBudget() {
   meta.innerHTML =
     '<b>' +
     fmt(spent) +
-    '</b> spent · ' +
+    '</b> terpakai · ' +
     fmt(b) +
     ' budget · ' +
-    (left < 0 ? '<span class="bad">' + fmt(-left) + ' over</span>' : fmt(left) + ' left');
+    (left < 0 ? '<span class="bad">' + fmt(-left) + ' lewat</span>' : fmt(left) + ' sisa');
 }
 
 /**
@@ -68,7 +68,7 @@ export function bindBudgetForm({ afterSave } = {}) {
     e.preventDefault();
     const v = toAmount(form.budget.value);
     if (!v) {
-      err.textContent = 'Enter a budget greater than zero.';
+      err.textContent = 'Masukkan budget lebih dari nol.';
       form.budget.setAttribute('aria-invalid', 'true');
       form.budget.focus();
       return;
@@ -83,7 +83,7 @@ export function bindBudgetForm({ afterSave } = {}) {
       db.settings.startDate = today;
     }
     commit();
-    announce('Monthly budget set to ' + fmt(v) + ' rupiah');
+    announce('Budget bulanan diatur ke ' + fmt(v) + ' rupiah');
     if (afterSave) afterSave();
   });
 }

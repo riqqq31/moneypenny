@@ -47,10 +47,10 @@ test('daysInMonth knows leap years', () => {
   assert.equal(daysInMonth('2026-12'), 31);
 });
 
-test('month labels are stable for the en-GB locale', () => {
+test('month labels are stable for the id-ID locale', () => {
   assert.equal(monthKey('2026-11-16'), '2026-11');
   assert.equal(monthName('2026-11'), 'November');
   assert.equal(monthLabel('2026-11'), 'November 2026');
   assert.equal(monthShort('2026-11'), 'NOV');
-  assert.equal(weekdayShort('2026-11-16'), 'MON');
+  assert.equal(weekdayShort('2026-11-16'), 'SEN');
 });

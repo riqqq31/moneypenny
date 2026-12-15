@@ -22,7 +22,9 @@ export default defineConfig(({ command }) => ({
       input: {
         board: `${root}index.html`,
         add: `${root}add.html`,
-        week: `${root}week.html`
+        week: `${root}week.html`,
+        belajar: `${root}belajar.html`,
+        settings: `${root}settings.html`
       }
     }
   }

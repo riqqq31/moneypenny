@@ -6,6 +6,8 @@
 @import './layout/header.css';
 @import './layout/footer.css';
 @import './components/hp.css';
+@import './components/literacy-card.css';
+@import './components/notice-banner.css';
 @import './components/board.css';
 @import './components/entry.css';
 @import './components/button.css';
@@ -14,5 +16,7 @@
 @import './components/block.css';
 @import './components/week.css';
 @import './components/regret.css';
+@import './components/study.css';
+@import './components/settings.css';
 @import './responsive.css';
 @import './motion.css';

@@ -17,16 +17,14 @@ export function renderBoardToday() {
   const today = todayKey();
   const txs = db.transactions.filter((t) => t.date === today);
   if (!txs.length) {
-    host.textContent = 'Nothing logged today yet.';
+    host.textContent = 'Belum ada catatan hari ini.';
     return;
   }
   const sum = txs.reduce((s, t) => s + t.amount, 0);
   host.innerHTML =
     '<b>' +
     txs.length +
-    ' purchase' +
-    (txs.length === 1 ? '' : 's') +
-    '</b> today · <b>' +
+    ' transaksi</b> hari ini · <b>' +
     fmt(sum) +
     '</b>';
 }
@@ -43,15 +41,15 @@ export function renderToday({ lastAddedId = null, onEdit }) {
 
   clear(list);
   $('lines-count').textContent = txs.length
-    ? txs.length + (txs.length === 1 ? ' purchase' : ' purchases')
+    ? txs.length + ' transaksi'
     : '';
 
   if (!txs.length) {
     const empty = el('li', 'empty');
     empty.innerHTML =
       budgetFor(db, monthKey(today)) === null
-        ? 'No purchases yet. <b>Set a monthly budget to fill the bar.</b>'
-        : 'No purchases yet. <b>The bar is still whole.</b>';
+        ? 'Belum ada pengeluaran. <b>Atur budget bulanan untuk mengisi bar.</b>'
+        : 'Belum ada pengeluaran. <b>Bar masih utuh.</b>';
     list.appendChild(empty);
     return;
   }
@@ -73,9 +71,9 @@ export function renderToday({ lastAddedId = null, onEdit }) {
       li.appendChild(el('span', 'l-tag ' + t.regretTag, TAG_LABEL[t.regretTag]));
     }
 
-    const edit = el('button', 'l-edit', 'edit');
+    const edit = el('button', 'l-edit', 'ubah');
     edit.type = 'button';
-    edit.setAttribute('aria-label', 'Edit purchase, ' + fmt(t.amount) + ' rupiah');
+    edit.setAttribute('aria-label', 'Ubah pengeluaran, ' + fmt(t.amount) + ' rupiah');
     edit.addEventListener('click', () => onEdit(t.id));
     li.appendChild(edit);
 

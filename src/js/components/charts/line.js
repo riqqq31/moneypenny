@@ -7,20 +7,18 @@ import { svgInto } from './svg.js';
 
 function lineSummary(mk, data, last) {
   let s =
-    'Daily spending in ' +
+    'Pengeluaran harian di ' +
     monthLabel(mk) +
-    ', through day ' +
+    ', sampai hari ' +
     last +
     '. ' +
     data.count +
-    ' purchase' +
-    (data.count === 1 ? '' : 's') +
-    ' totalling ' +
+    ' transaksi dengan total ' +
     fmt(data.total) +
     ' rupiah.';
-  if (data.peakDay) s += ' Highest day ' + data.peakDay + ' at ' + fmt(data.peak) + ' rupiah.';
-  if (data.allow !== null) s += ' Daily allowance ' + fmt(data.allow) + ' rupiah.';
-  if (data.over) s += ' ' + data.over + ' day' + (data.over === 1 ? '' : 's') + ' over allowance.';
+  if (data.peakDay) s += ' Hari tertinggi ' + data.peakDay + ' sebesar ' + fmt(data.peak) + ' rupiah.';
+  if (data.allow !== null) s += ' Alokasi harian ' + fmt(data.allow) + ' rupiah.';
+  if (data.over) s += ' ' + data.over + ' hari lewat alokasi.';
   return s;
 }
 

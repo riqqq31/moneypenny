@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pengaturan — Budget HP</title>
+<meta name="description" content="Pengaturan notifikasi di Budget HP: jenis pengingat, ambang HP, dan jam pengingat harian.">
+<meta name="theme-color" content="#14150F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<noscript><p class="noscript"><b>Budget HP butuh JavaScript.</b> Aktifkan untuk mengubah pengaturan.</p></noscript>
+
+<!-- include:header -->
+
+<main id="main" tabindex="-1">
+  <section class="settings-view" aria-labelledby="settings-h" lang="id">
+    <a class="back" id="settings-back" href="index.html">Kembali ke papan</a>
+    <h1 class="settings-title" id="settings-h" tabindex="-1">Pengaturan notifikasi</h1>
+    <form id="settings-form">
+      <fieldset class="settings-fieldset">
+        <legend class="settings-legend">Aktifkan jenis pengingat</legend>
+        <div class="settings-toggle" id="settings-toggles"></div>
+      </fieldset>
+
+      <fieldset class="settings-fieldset">
+        <legend class="settings-legend">Ambang HP (%)</legend>
+        <p class="settings-note">Tampilkan peringatan saat sisa HP ≤ ambang (% budget).</p>
+        <div class="settings-thresholds" id="settings-thresholds"></div>
+      </fieldset>
+
+      <fieldset class="settings-fieldset">
+        <legend class="settings-legend">Jam pengingat harian</legend>
+        <label class="settings-time-field">
+          <span>Waktu pengingat mencatat pengeluaran</span>
+          <input type="time" name="reminderTime" id="settings-reminder-time">
+        </label>
+      </fieldset>
+
+      <fieldset class="settings-fieldset">
+        <legend class="settings-legend">Pengingat kalender</legend>
+        <p class="settings-note">
+          Unduh pengingat harian untuk kalender Anda. Mengubah jam tidak mengubah
+          event lama — hapus di kalender lalu unduh ulang.
+        </p>
+        <button class="btn" type="button" id="settings-ics">Unduh pengingat kalender (.ics)</button>
+      </fieldset>
+
+      <div class="settings-actions">
+        <button class="btn primary" type="submit" id="settings-save">Simpan pengaturan</button>
+      </div>
+    </form>
+    <p class="settings-note" id="settings-saved" hidden>Pengaturan tersimpan.</p>
+  </section>
+</main>
+
+<!-- include:footer -->
+
+<p class="sr-only" id="status" aria-live="polite"></p>
+<script type="module" src="/src/js/pages/settings.js"></script>
+</body>
+</html>

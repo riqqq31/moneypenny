@@ -1,0 +1,137 @@
+/* Budget HP — halaman Belajar: daftar materi, baca, pre/post-test. */
+
+/* ---------------- study ---------------- */
+
+.study-view{padding-top:8px}
+.study-header{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;
+              padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.study-header h1{margin:0;font:500 20px/1.2 var(--display);letter-spacing:.04em}
+
+.study-score{display:flex;align-items:baseline;gap:7px}
+.study-score-label{font:500 10px/1.4 var(--display);letter-spacing:.14em;
+                   text-transform:uppercase;color:var(--dim)}
+.study-score-value{font:500 18px/1 var(--display);letter-spacing:.02em;color:var(--chalk);
+                   font-variant-numeric:tabular-nums}
+.study-score-level{font:400 12px/1.4 var(--text);color:var(--dim)}
+
+.study-progress{flex:1 1 100%;font:400 12px/1.4 var(--text);color:var(--dim)}
+
+.study-invite{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;
+              margin-top:16px;background:var(--board-warm)}
+.study-invite h2{margin:0 0 6px 0;font:600 14px/1.4 var(--text);color:var(--chalk)}
+.study-invite p{margin:0 0 12px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.study-locked{margin:14px 0 0 0;font:400 13px/1.5 var(--text);color:var(--placeholder)}
+
+.study-list{margin-top:26px}
+.study-list h2{margin:0 0 10px 0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+               text-transform:uppercase;color:var(--dim)}
+
+.study-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            gap:10px 16px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.study-card-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.study-card-info h3{margin:0;font:600 15px/1.35 var(--text);color:var(--chalk)}
+.study-status{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+              color:var(--dim)}
+.study-placeholder{align-self:flex-start;border:1px solid rgba(232,179,58,.45);
+                   color:var(--amber);font:500 10px/1.4 var(--display);letter-spacing:.1em;
+                   text-transform:uppercase;padding:3px 6px}
+
+.study-card-actions{display:flex;gap:8px}
+.study-card-actions .btn,.study-post .btn{display:inline-flex;align-items:center;
+                                          justify-content:center;text-decoration:none}
+.study-card-actions .btn{min-width:96px}
+.study-card-actions .btn:disabled,.study-quiz .btn:disabled{opacity:.45;cursor:not-allowed}
+.study-card-actions .btn:disabled:hover{background:none;border-color:var(--control-line)}
+
+.study-quiz{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.study-question{padding:14px 0;border-bottom:1px dashed var(--rule)}
+.study-question p{margin:0 0 10px 0;font:600 14px/1.5 var(--text);color:var(--chalk)}
+.study-option{display:flex;align-items:center;gap:10px;padding:9px 0;
+              font:400 14px/1.45 var(--text);color:var(--dim);cursor:pointer}
+.study-option:hover{color:var(--chalk)}
+.study-option input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--amber)}
+
+.study-compare{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;
+               margin:16px 0 22px;background:var(--board-warm)}
+.study-compare p{margin:0 0 4px 0;font:400 14px/1.5 var(--text);color:var(--chalk);
+                 font-variant-numeric:tabular-nums}
+.study-compare p:last-child{margin-bottom:0}
+
+.study-answer-card{padding:11px 0;border-bottom:1px dashed var(--rule)}
+.study-answer-text{margin:0 0 4px 0;font:600 14px/1.45 var(--text);color:var(--chalk)}
+.study-answer-right{margin:0;font:400 13px/1.45 var(--text);color:var(--dim)}
+.study-answer-right b{color:var(--chalk)}
+.study-note{margin:14px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+
+.study-post{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
+.study-post h2{margin:0 0 8px 0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+               text-transform:uppercase;color:var(--dim)}
+.study-post p{margin:0 0 10px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.study-requirements{margin:0 0 10px 0;padding-left:18px;font:400 13px/1.6 var(--text);
+                    color:var(--dim)}
+
+.study-quests{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
+.study-quests h2{margin:0 0 6px 0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+                text-transform:uppercase;color:var(--dim)}
+.study-quests-note{margin:0 0 10px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.study-quest-list{display:flex;flex-direction:column}
+.study-quest-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+                  gap:10px 16px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.study-quest-card.is-done{opacity:.72}
+.study-quest-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.study-quest-info h3{margin:0;font:600 15px/1.35 var(--text);color:var(--chalk)}
+.study-quest-rule{margin:0;font:400 12px/1.45 var(--text);color:var(--dim)}
+.study-quest-status{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+                   color:var(--dim)}
+.study-quest-actions{display:flex;align-items:center;gap:10px}
+.study-quest-xp{font:500 11px/1.4 var(--display);letter-spacing:.08em;color:var(--amber);
+                font-variant-numeric:tabular-nums}
+.study-quest-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-width:86px}
+.study-quest-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.study-quest-actions .btn:disabled:hover{background:none;border-color:var(--control-line)}
+
+.study-tool-link{display:inline-flex;align-items:center;justify-content:center;
+                text-decoration:none;margin:4px 0 14px}
+
+.study-profile{margin-top:16px;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;
+               background:var(--board-warm)}
+.study-profile h2{margin:0 0 6px 0;font:600 14px/1.4 var(--text);color:var(--chalk)}
+.study-profile-note{margin:0 0 10px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.profile-form{display:flex;flex-direction:column;gap:10px}
+.profile-question{display:flex;flex-direction:column;gap:2px}
+.profile-question-label{margin:0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+                        text-transform:uppercase;color:var(--dim)}
+.profile-option{padding:7px 0}
+.profile-error{margin:0;font:400 13px/1.5 var(--text);color:var(--rust-text)}
+.profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.study-profile-summary .btn{margin-top:2px}
+
+.sim-form{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sim-field{display:flex;flex-direction:column;gap:6px}
+.sim-field span{font:500 11px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;
+                color:var(--dim)}
+.sim-field input{width:100%;min-height:44px;background:var(--board);color:var(--chalk);
+                 border:1px solid var(--control-line);border-radius:6px;padding:10px 12px;
+                 font:400 16px/1.4 var(--text);font-variant-numeric:tabular-nums}
+.sim-field input:focus{outline:2px solid var(--amber);outline-offset:2px;
+                       border-color:var(--control-line-strong)}
+.sim-hint{margin:0;font:400 12px/1.5 var(--text);color:var(--dim)}
+.sim-form .btn{align-self:flex-start}
+.sim-result-host{display:block}
+.sim-error{border:1px solid rgba(224,90,68,.45);border-radius:8px;padding:10px 14px;
+           background:rgba(224,90,68,.08)}
+.sim-error p{margin:0 0 4px 0;font:400 13px/1.5 var(--text);color:var(--rust-text)}
+.sim-error p:last-child{margin-bottom:0}
+.sim-result{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;
+            background:var(--board-warm)}
+.sim-result h2{margin:0 0 10px 0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+               text-transform:uppercase;color:var(--dim)}
+.sim-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+                 gap:12px 18px}
+.sim-stat{display:flex;flex-direction:column;gap:3px}
+.sim-stat span{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+               color:var(--dim)}
+.sim-stat b{font:500 18px/1.2 var(--display);color:var(--chalk);font-variant-numeric:tabular-nums}
+.sim-back{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+          margin-top:18px}

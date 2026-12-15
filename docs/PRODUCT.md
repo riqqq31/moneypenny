@@ -9,9 +9,11 @@ web
 ## Stack
 
 Static HTML, CSS, and vanilla JavaScript modules built with Vite. No framework, no
-backend, no runtime third-party libraries. Three pages — `index.html` (board),
-`add.html`, `week.html` — with shared components under `src/`. Deploys to any static
-host (Vercel, Netlify, GitHub Pages).
+backend, no runtime third-party libraries. Five pages — `index.html` (board),
+`add.html` (entry), `week.html` (weekly review and Regret Coach), `belajar.html`
+(literasi keuangan: lessons, tests, quests, simulator, profile), and
+`settings.html` (notification settings and calendar download) — with shared
+components under `src/`. Deploys to any static host (Vercel, Netlify, GitHub Pages).
 
 ## Users
 
@@ -35,6 +37,12 @@ has a consequence in the next.
 Success means the owner opens it at the moment of paying without dreading it, and the
 weekly review names spending they regret rather than just totalling it.
 
+Alongside the budget loop, `belajar.html` carries a local-only financial-literacy
+layer for students: short lessons surfaced by the ledger, a pre/post-test score,
+weekly quests, profile-based lesson ordering, and a paylater installment
+simulator. Lessons and quiz items are drawn from six journal articles kept in
+`materi/`; coach tips remain placeholders pending validation.
+
 ## Positioning
 
 The monthly budget is treated as a life bar rather than a category total. Overspending
@@ -48,14 +56,17 @@ purchase.
 
 - Entered on a phone at a counter, often one-handed, and reviewed on a desktop later.
   Responsiveness is not cosmetic: the two contexts have different priorities.
-- Three views share one document: Board (HP and this month at a glance), Add (the entry
-  form), and Week (the trailing seven days). They are hash routes — `#board`, `#add`,
-  `#week` — so the browser back button works, a refresh keeps the view, and static
-  hosting needs no rewrite rules.
+- Five pages share one document shell and component library: Board (HP, this month,
+  budget, data), Add (the entry form), Week (trailing seven days and Regret Coach),
+  Belajar (lessons, tests, quests, simulator, profile), and Pengaturan
+  (notification settings). Each page is its own static HTML entry with relative
+  links; on phones the nav tabs become a two-column control below the header, on
+  desktop they stay in the header.
 - Money is rupiah (IDR). All amounts are whole rupiah. Display formatting is `id-ID`.
 - No network dependency at runtime. Everything works offline by virtue of being local.
-- Data lives only in this browser's `localStorage`. Export to a JSON file is the only
-  backup and the only way to move devices; import restores it.
+- Data lives only in this browser's `localStorage` under `budget-hp.v1`. Export to a
+  JSON file is the only backup and the only way to move devices; import restores it.
+  Older backups without the newer optional blocks load with safe defaults.
 - The owner may not open the app for several days at a stretch. Missed days must be
   handled without punishing the user retroactively.
 - A month boundary closes the month: leftover budget becomes XP, the streak advances,
@@ -82,6 +93,46 @@ Confirmed rules:
 - Regret tags: `worth` / `neutral` / `regret` / `null`.
 - Weekly review covers the trailing 7 days including today, and shows total spend, the
   share of transactions tagged regret, and the category with the largest regret amount.
+- Literasi keuangan (fase 1): pre-test dan post-test dengan satu set soal yang sama,
+  materi topik mahasiswa (termasuk waspada pinjol ilegal, paylater, investasi bodong),
+  dan skor literasi (Pemula 0–39, Menengah 40–69, Mahir 70–100) yang terpisah dari
+  level XP. Post-test hanya dibuka setelah minimal 5 materi dibaca dan 14 hari sejak
+  pre-test. Materi dan soal diambil dari enam artikel jurnal di folder `materi/`
+  dengan kutipan tersimpan di `source`; saran Regret Coach masih placeholder.
+- In-app notifications (fase 2): one dismissible banner on the Board at most once per
+  day, computed when the app opens, in priority order `hp`, `jatah`, `streak`,
+  `akhir-bulan`, `review`, `quest`, `harian`, each with its own cooldown. Budget-based
+  kinds are skipped when the month has no budget; banner text never includes a
+  currency amount. Pengaturan has per-kind toggles, HP thresholds (default 50/20/0%),
+  and a daily reminder time (default 20:00). No web push or background notifications.
+- Calendar reminder (fase 2): Pengaturan downloads a `VCALENDAR` 2.0 `.ics` with one
+  daily floating-time event "Catat pengeluaran hari ini" and a display alarm. Changing
+  the reminder time does not edit previously downloaded events.
+- Weekly quests (fase 2): Monday–Sunday, resetting each week. Four quests (`no-spend`,
+  `review-tags`, `sisihkan-10`, `cek-langganan`); claiming gives 5 XP, with at most two
+  XP claims per week and later claims still marked done without XP. Quest claims are
+  the only new XP source; reading lessons and taking tests give no XP.
+- Regret Coach (fase 2): section on Week over the trailing 28 days using only tagged
+  transactions. Fewer than 5 tagged shows a tagging invitation; otherwise up to three
+  insights in order: top regret category (at least 2 regret purchases), regret nominal
+  share of tagged spending, weekend vs weekday regret-rate gap of at least 20 points,
+  and trend against the previous 28 days when that period also has at least 5 tagged.
+  Each insight includes a placeholder tip labelled "Example, not validated". Nothing
+  is stored.
+- Paylater installment simulator (fase 3): only on `belajar.html?tool=cicilan`. Inputs
+  are price, tenor 1–24 months, flat monthly interest entered by the user (no default
+  rate), and a one-time admin fee; `total = price + price × monthlyRate × tenor +
+  admin`, with the monthly installment rounded up to whole rupiah. Shows monthly
+  payment, total paid, difference from the cash price, and share of this month's
+  budget when a budget exists. It states the calculation is flat and provider terms
+  can differ; invalid input shows messages, never `NaN`; nothing is stored. The
+  `paylater` lesson links to it.
+- Student profile (fase 3): onboarding before the pre-test when no profile exists;
+  skippable and editable from Belajar. Two questions: money source (`kiriman`,
+  `beasiswa`, `kerja`, `campuran`) and housing (`kos`, `rumah`). Used only for lesson
+  order: `kos` puts `kos-kuota` first; `kiriman` or `beasiswa` puts
+  `budgeting-kiriman` next. It does not change score, triggers, or budget; users who
+  already took the pre-test are not forced to fill it.
 - The Board's "This month" section shows three read-only views of the current month:
   a daily-spend line through today with a dashed daily allowance, a category donut
   with a fixed muted pigment per category plus an amount/share legend, and a
@@ -93,10 +144,16 @@ Confirmed rules:
 
 Explicit constraints:
 
-- Three pages sharing one component library. No service worker, no manifest, not installable as a PWA.
+- Five static pages sharing one component library. No service worker, no manifest, not
+  installable as a PWA. No web push or background browser notifications; notices are
+  in-app only.
+- No backend, no accounts, no leaderboard, no extra chart types, and no recurring bills.
 - No charts library, no icon library, no CSS framework, no web fonts from a CDN. The
   month charts are hand-built SVG, HTML tables, and the existing chalk styles.
-- No analytics, no network calls, no accounts.
+- No analytics, no network calls.
+- Lesson and quiz content comes from the six journal articles in `materi/` and keeps
+  its citations in `source`; coach tips remain placeholders. No invented financial
+  facts, interest rates, testimonials, or OJK quotes.
 
 Undecided:
 
@@ -106,8 +163,9 @@ Undecided:
 
 ## Brand Commitments
 
-- UI copy is English.
-- The game framing is binding: HP, XP, level, and streak are the product's vocabulary
+- All page copy is Indonesian. HP and XP stay as game vocabulary; "streak" is written
+  as "rentetan". Coach tips are Indonesian placeholders.
+- The game framing is binding: HP, XP, level, and rentetan are the product's vocabulary
   and may not be softened into generic progress bars or "savings goals".
 - Currency stays IDR.
 - No invented financial claims, testimonials, benchmarks, or user counts.

@@ -93,7 +93,7 @@ export function renderInsights() {
   }
 
   allowKey.hidden = data.allow === null;
-  if (data.allow !== null) allowKey.textContent = 'allowance ' + fmtShort(data.allow);
+  if (data.allow !== null) allowKey.textContent = 'alokasi ' + fmtShort(data.allow);
 
   renderLine(lineHost, mk, data, today);
   renderDonut($('chart-donut'), $('donut-legend'), $('donut-center'), data);
@@ -102,22 +102,20 @@ export function renderInsights() {
 
 function summary(mk, data) {
   const bits = [
-    '<b>' + data.count + '</b> purchase' + (data.count === 1 ? '' : 's'),
-    '<b>' + fmt(data.total) + '</b> spent'
+    '<b>' + data.count + '</b> transaksi',
+    '<b>' + fmt(data.total) + '</b> terpakai'
   ];
   if (data.peakDay) {
-    bits.push('peak <b>' + fmt(data.peak) + '</b> on ' + data.peakDay + ' ' + monthName(mk));
+    bits.push('tertinggi <b>' + fmt(data.peak) + '</b> pada ' + data.peakDay + ' ' + monthName(mk));
   }
   if (data.over) {
     bits.push(
       '<span class="bad">' +
         data.over +
-        ' day' +
-        (data.over === 1 ? '' : 's') +
-        ' over allowance</span>'
+        ' hari lewat alokasi</span>'
     );
   }
-  if (data.allow === null) bits.push('no budget, so no allowance');
+  if (data.allow === null) bits.push('tanpa budget, jadi tanpa alokasi');
   return bits.join(' · ');
 }
 
@@ -127,16 +125,16 @@ function emptyState(mk, data, ledger) {
   const other = latestSpendMonth(ledger, mk);
   if (other) {
     return (
-      'Nothing spent in ' +
+      'Belum ada pengeluaran di ' +
       monthLabel(mk) +
-      ' yet. Your latest purchases are in <b>' +
+      '. Pengeluaran terakhir ada di <b>' +
       monthLabel(other) +
-      '</b> — these charts show one month at a time.'
+      '</b> — grafik ini menampilkan satu bulan sekaligus.'
     );
   }
   return data.allow === null
-    ? 'Nothing spent in ' +
+    ? 'Belum ada pengeluaran di ' +
         monthLabel(mk) +
-        ' yet. <b>Set a budget</b> and add purchases to fill these charts.'
-    : 'Nothing spent in ' + monthLabel(mk) + ' yet. <b>Add a purchase</b> and the charts fill in.';
+        '. <b>Atur budget</b> dan tambah pengeluaran untuk mengisi grafik ini.'
+    : 'Belum ada pengeluaran di ' + monthLabel(mk) + '. <b>Tambah pengeluaran</b> dan grafik akan terisi.';
 }

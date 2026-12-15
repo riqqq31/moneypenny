@@ -2,7 +2,7 @@
    Desktop shows this rail beside the board and the entry form; the week page
    shows the same rail as its whole content. */
 
-import { CAT_LABEL, TAGS } from '../core/config.js';
+import { CAT_LABEL, TAGS, TAG_LABEL } from '../core/config.js';
 import { addDays, dayLabel, monthKey, todayKey, weekdayShort } from '../core/date.js';
 import { fmt, fmtShort } from '../core/format.js';
 import { dailyBudget, spendOn } from '../core/rules.js';
@@ -56,14 +56,14 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
       b.type = 'button';
       b.dataset.day = k;
       b.setAttribute('aria-pressed', k === day ? 'true' : 'false');
-      let label = dayLabel(k) + ', spent ' + (spent ? fmt(spent) : 'nothing');
-      if (k === today) label += ', today';
-      if (budget === null) label += ', no budget for this month';
-      else if (over) label += ', over budget';
+      let label = dayLabel(k) + ', terpakai ' + (spent ? fmt(spent) : 'nihil');
+      if (k === today) label += ', hari ini';
+      if (budget === null) label += ', belum ada budget bulan ini';
+      else if (over) label += ', lewat budget';
       b.setAttribute('aria-label', label);
       if (over) b.className = 'is-over';
       if (k === today) b.className += ' is-today';
-      if (!budget) b.title = 'No budget for this month';
+      if (!budget) b.title = 'Belum ada budget bulan ini';
 
       b.appendChild(el('span', 's-d', weekdayShort(k)));
       b.appendChild(el('span', 's-v', spent ? fmtShort(spent) : '—'));
@@ -91,7 +91,7 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     head.appendChild(el('span', 'd-date', dayLabel(k)));
 
     const stateLabel =
-      budget === null ? 'no budget' : spent > budget ? 'over' : spent === 0 ? 'untouched' : 'under';
+      budget === null ? 'tanpa budget' : spent > budget ? 'lewat' : spent === 0 ? 'belum tersentuh' : 'aman';
     const chip = el('span', 'd-state' + (spent > budget ? ' over' : ''), stateLabel);
     head.appendChild(chip);
 
@@ -100,7 +100,7 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     host.appendChild(head);
 
     if (!txs.length) {
-      host.appendChild(el('p', 'empty', 'Nothing recorded on this day.'));
+      host.appendChild(el('p', 'empty', 'Belum ada catatan di hari ini.'));
       return;
     }
 
@@ -115,7 +115,7 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
 
       const tags = el('div', 'i-tags');
       tags.setAttribute('role', 'group');
-      tags.setAttribute('aria-label', 'Regret tag for ' + (t.note || CAT_LABEL[t.category]));
+      tags.setAttribute('aria-label', 'Tag sesal untuk ' + (t.note || CAT_LABEL[t.category]));
 
       TAGS.forEach((tag) => {
         const btn = el('button', 'tag-btn', tag[1]);
@@ -153,7 +153,7 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
       if (next) next.focus({ preventScroll: true });
     }
 
-    announce(tx.regretTag ? 'Tagged ' + tx.regretTag : 'Tag removed');
+    announce(tx.regretTag ? 'Ditandai ' + TAG_LABEL[tx.regretTag] : 'Tag dihapus');
     if (onChange) onChange();
   }
 
@@ -169,10 +169,10 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     const untagged = txs.filter((t) => !t.regretTag).length;
     const total = txs.reduce((s, t) => s + t.amount, 0);
 
-    host.appendChild(el('h2', null, 'Regret · last 7 days'));
+    host.appendChild(el('h2', null, 'Sesal · 7 hari terakhir'));
 
     if (!txs.length) {
-      host.appendChild(el('p', 'empty', 'Nothing recorded in the last 7 days.'));
+      host.appendChild(el('p', 'empty', 'Belum ada catatan dalam 7 hari terakhir.'));
       return;
     }
 
@@ -182,7 +182,7 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     top.appendChild(el('div', 'regret-num', pct + '%'));
 
     const cap = el('div', 'regret-cap');
-    cap.innerHTML = '<b>' + regrets.length + ' of ' + txs.length + '</b> purchases you’d take back';
+    cap.innerHTML = '<b>' + regrets.length + ' dari ' + txs.length + '</b> transaksi yang ingin dibatalkan';
     top.appendChild(cap);
     host.appendChild(top);
 
@@ -214,10 +214,10 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     const fine = el('p', 'fine');
     fine.innerHTML =
       fmt(total) +
-      ' spent across ' +
+      ' terpakai dari ' +
       txs.length +
-      ' purchases · ' +
-      (untagged ? untagged + ' still untagged' : 'every purchase tagged');
+      ' transaksi · ' +
+      (untagged ? untagged + ' belum diberi tag' : 'semua transaksi sudah diberi tag');
     host.appendChild(fine);
   }
 

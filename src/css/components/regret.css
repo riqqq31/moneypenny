@@ -16,3 +16,20 @@
                  line-height:1.1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .ramp-cats .rc span{font:500 11px/1.4 var(--display);letter-spacing:.14em;
                     text-transform:uppercase;color:var(--dim)}
+
+.coach-block{position:relative;margin-top:44px;padding-top:24px}
+.coach-block::before{content:"";position:absolute;top:0;left:0;right:8%;border-top:1px solid var(--rule)}
+.coach-block h2{margin:0 0 8px 0;font:500 11px/1.4 var(--display);letter-spacing:.14em;
+                text-transform:uppercase;color:var(--dim)}
+.coach-invite{margin:0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.coach-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.coach-card{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;
+            background:var(--board-warm)}
+.coach-card h3{margin:0 0 4px 0;font:600 14px/1.4 var(--text);color:var(--chalk)}
+.coach-detail{margin:0 0 8px 0;font:400 13px/1.5 var(--text);color:var(--dim);
+              font-variant-numeric:tabular-nums}
+.coach-tip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:0}
+.coach-tip-text{font:400 13px/1.5 var(--text);color:var(--chalk)}
+.coach-placeholder{border:1px solid rgba(232,179,58,.45);color:var(--amber);
+                   font:500 10px/1.4 var(--display);letter-spacing:.1em;text-transform:uppercase;
+                   padding:3px 6px}

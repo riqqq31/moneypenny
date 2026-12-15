@@ -90,13 +90,13 @@ export function createEntryForm({ onFinish }) {
       .slice(0, 80);
 
     if (!amount) {
-      err.textContent = 'Enter an amount greater than zero.';
+      err.textContent = 'Masukkan jumlah lebih dari nol.';
       form.amount.setAttribute('aria-invalid', 'true');
       form.amount.focus();
       return;
     }
     if (date > todayKey()) {
-      err.textContent = 'A purchase can’t be dated in the future.';
+      err.textContent = 'Pengeluaran tidak bisa bertanggal di masa depan.';
       form.date.setAttribute('aria-invalid', 'true');
       form.date.focus();
       return;
@@ -115,7 +115,7 @@ export function createEntryForm({ onFinish }) {
         tx.note = note;
         tx.date = date;
       }
-      announce('Purchase updated');
+      announce('Pengeluaran diperbarui');
     } else {
       id = uid();
       db.transactions.push({
@@ -127,7 +127,7 @@ export function createEntryForm({ onFinish }) {
         regretTag: null,
         createdAt: Date.now()
       });
-      announce('Purchase added, ' + fmt(amount) + ' rupiah');
+      announce('Pengeluaran ditambahkan, ' + fmt(amount) + ' rupiah');
     }
 
     commit();
@@ -137,17 +137,17 @@ export function createEntryForm({ onFinish }) {
   function cancel() {
     const wasEditing = !!editingId;
     reset();
-    if (wasEditing) announce('Edit cancelled');
+    if (wasEditing) announce('Perubahan dibatalkan');
     onFinish({ action: 'cancelled' });
   }
 
   function remove() {
     if (!editingId) return;
-    if (!window.confirm('Delete this purchase? This cannot be undone.')) return;
+    if (!window.confirm('Hapus pengeluaran ini? Tidak bisa dibatalkan.')) return;
     db.transactions = db.transactions.filter((t) => t.id !== editingId);
     reset();
     commit();
-    announce('Purchase deleted');
+    announce('Pengeluaran dihapus');
     onFinish({ action: 'deleted' });
   }
 
@@ -161,8 +161,8 @@ export function createEntryForm({ onFinish }) {
     form.classList.remove('is-editing');
     form.amount.removeAttribute('aria-invalid');
 
-    $('entry-h').textContent = 'Add a purchase';
-    $('entry-submit').textContent = 'Add purchase';
+    $('entry-h').textContent = 'Tambah pengeluaran';
+    $('entry-submit').textContent = 'Tambah pengeluaran';
     $('entry-cancel').hidden = true;
     $('entry-delete').hidden = true;
     $('entry-error').textContent = '';
@@ -182,8 +182,8 @@ export function createEntryForm({ onFinish }) {
     form.date.value = tx.date;
     form.classList.add('is-editing');
 
-    $('entry-h').textContent = 'Edit purchase · ' + dayLabel(tx.date);
-    $('entry-submit').textContent = 'Save changes';
+    $('entry-h').textContent = 'Ubah pengeluaran · ' + dayLabel(tx.date);
+    $('entry-submit').textContent = 'Simpan perubahan';
     $('entry-cancel').hidden = false;
     $('entry-delete').hidden = false;
     $('entry-error').textContent = '';
@@ -203,7 +203,7 @@ export function createEntryForm({ onFinish }) {
 
     if (budget === null) {
       host.textContent = amount
-        ? 'No budget for ' + monthLabel(mk) + ', so HP cannot be projected.'
+        ? 'Belum ada budget untuk ' + monthLabel(mk) + ', jadi HP tidak bisa diproyeksikan.'
         : '';
       return;
     }
@@ -220,11 +220,11 @@ export function createEntryForm({ onFinish }) {
     const after = budget - spent - amount;
     if (after < 0) {
       host.classList.add('over');
-      host.textContent = 'After this: ' + fmt(-after) + ' over budget.';
+      host.textContent = 'Setelah ini: lewat budget ' + fmt(-after) + '.';
     } else if (after === 0) {
-      host.textContent = 'After this: HP 0, the bar is empty.';
+      host.textContent = 'Setelah ini: HP 0, bar kosong.';
     } else {
-      host.textContent = 'After this: HP ' + fmt(after) + ', still under budget.';
+      host.textContent = 'Setelah ini: HP ' + fmt(after) + ', masih di bawah budget.';
     }
   }
 

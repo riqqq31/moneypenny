@@ -31,17 +31,17 @@ export function renderHP() {
 
   if (budget === null) {
     paintHp(num, '<small>Rp</small><span>—</span>', { unset: true });
-    math.textContent = 'No budget set for ' + monthLabel(mk) + ' yet.';
-    $('bar-spent').textContent = spent ? 'spent ' + fmt(spent) : 'nothing spent yet';
-    $('bar-budget').textContent = 'no monthly budget';
+    math.textContent = 'Budget belum diatur untuk ' + monthLabel(mk) + '.';
+    $('bar-spent').textContent = spent ? 'terpakai ' + fmt(spent) : 'belum ada pengeluaran';
+    $('bar-budget').textContent = 'belum ada budget bulanan';
     $('bar-spent').classList.remove('bad');
     bar.classList.remove('over');
     bar.classList.add('is-unset');
-    bar.setAttribute('aria-label', 'Monthly budget bar. No budget set for ' + monthLabel(mk) + '.');
+    bar.setAttribute('aria-label', 'Bar budget bulanan. Budget belum diatur untuk ' + monthLabel(mk) + '.');
     fill.style.width = '0%';
     edge.style.left = '0%';
-    note.innerHTML = 'Set this month’s budget below and the bar fills immediately.';
-    buildRamp(ramp, -1, 'no budget');
+    note.innerHTML = 'Atur budget bulan ini di bawah dan bar langsung terisi.';
+    buildRamp(ramp, -1, 'tanpa budget');
     return;
   }
 
@@ -57,9 +57,9 @@ export function renderHP() {
   }
 
   math.innerHTML =
-    '<b>' + fmt(budget) + '</b> monthly budget &nbsp;−&nbsp; <s>' + fmt(spent) + '</s> spent';
+    '<b>' + fmt(budget) + '</b> budget bulanan &nbsp;−&nbsp; <s>' + fmt(spent) + '</s> terpakai';
 
-  $('bar-spent').textContent = hp < 0 ? 'over by ' + fmt(-hp) : 'erased ' + fmt(spent);
+  $('bar-spent').textContent = hp < 0 ? 'lewat ' + fmt(-hp) : 'terpakai ' + fmt(spent);
   $('bar-budget').textContent = 'budget ' + fmt(budget);
 
   bar.classList.toggle('over', hp < 0);
@@ -68,22 +68,22 @@ export function renderHP() {
   edge.style.left = (ratio * 100).toFixed(2) + '%';
 
   const zone = hp <= 0 ? -1 : Math.round(ratio * 10);
-  const zoneText = hp < 0 ? 'over' : hp === 0 ? 'empty' : 'zone ' + zone + '/10';
+  const zoneText = hp < 0 ? 'lewat' : hp === 0 ? 'kosong' : 'zona ' + zone + '/10';
   bar.setAttribute(
     'aria-label',
     hp < 0
-      ? 'Monthly budget bar, over budget. Over by ' +
+      ? 'Bar budget bulanan, melewati budget. Lewat ' +
           fmt(-hp) +
-          ' rupiah against a ' +
+          ' rupiah dari budget bulanan ' +
           fmt(budget) +
-          ' monthly budget.'
-      : 'Monthly budget bar, ' +
-          (hp === 0 ? 'empty' : 'zone ' + zone + ' of 10') +
-          '. ' +
+          '.'
+      : 'Bar budget bulanan, ' +
+          (hp === 0 ? 'kosong' : 'zona ' + zone + ' dari 10') +
+          '. Sisa ' +
           fmt(hp) +
-          ' rupiah left of a ' +
+          ' rupiah dari budget bulanan ' +
           fmt(budget) +
-          ' monthly budget.'
+          '.'
   );
 
   buildRamp(ramp, zone, zoneText);
@@ -98,31 +98,29 @@ export function renderHP() {
 
   if (hp < 0) {
     note.innerHTML =
-      '<span class="bad">Over by ' +
+      '<span class="bad">Lewat ' +
       fmt(-hp) +
-      '. No XP this month, and the streak ends when ' +
+      '. Tidak ada XP bulan ini, dan rentetan berakhir saat ' +
       monthName(mk) +
-      ' closes.</span>';
+      ' ditutup.</span>';
   } else if (hp === 0) {
     note.innerHTML =
-      '<span class="bad">The bar is empty. A month that closes at zero banks no XP and ends the streak.</span>';
+      '<span class="bad">Bar kosong. Bulan yang ditutup di angka nol tidak memberi XP dan mengakhiri rentetan.</span>';
   } else {
     note.innerHTML =
       '<b>+' +
       potential +
-      ' XP</b> if ' +
+      ' XP</b> jika ' +
       monthName(mk) +
-      ' closes here. Streak ' +
+      ' ditutup di sini. Rentetan ' +
       db.game.streak +
       ' → ' +
       (db.game.streak + 1) +
-      '.<br>Safe to spend <b>' +
+      '.<br>Aman dibelanjakan <b>' +
       fmt(pace) +
-      '</b> per day over the ' +
+      '</b> per hari selama ' +
       daysLeft +
-      ' day' +
-      (daysLeft === 1 ? '' : 's') +
-      ' left.';
+      ' hari tersisa.';
   }
 }
 

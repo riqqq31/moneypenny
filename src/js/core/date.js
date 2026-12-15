@@ -46,12 +46,12 @@ export function daysInMonth(mk) {
 
 export function monthName(mk) {
   const p = mk.split('-');
-  return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString('en-GB', { month: 'long' });
+  return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString('id-ID', { month: 'long' });
 }
 
 export function monthLabel(mk) {
   const p = mk.split('-');
-  return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString('en-GB', {
+  return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString('id-ID', {
     month: 'long',
     year: 'numeric'
   });
@@ -60,24 +60,24 @@ export function monthLabel(mk) {
 export function monthShort(mk) {
   const p = mk.split('-');
   return new Date(+p[0], +p[1] - 1, 1)
-    .toLocaleDateString('en-GB', { month: 'short' })
+    .toLocaleDateString('id-ID', { month: 'short' })
     .toUpperCase();
 }
 
 export function dayLabel(k) {
   const d = parseKey(k);
   return (
-    d.toLocaleDateString('en-GB', { weekday: 'short' }) +
+    d.toLocaleDateString('id-ID', { weekday: 'short' }) +
     ' ' +
     d.getDate() +
     ' ' +
-    d.toLocaleDateString('en-GB', { month: 'short' })
+    d.toLocaleDateString('id-ID', { month: 'short' })
   );
 }
 
 export function weekdayShort(k) {
   return parseKey(k)
-    .toLocaleDateString('en-GB', { weekday: 'short' })
+    .toLocaleDateString('id-ID', { weekday: 'short' })
     .replace('.', '')
     .toUpperCase();
 }
