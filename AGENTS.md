@@ -1,8 +1,8 @@
-# Budget HP — aturan untuk agent
+# moneytalk — aturan untuk agent
 
 ## Konteks
-Budget HP: pelacak budget bergaya game (HP/XP/streak). Fokus produk: **literasi keuangan mahasiswa**; tracker adalah "lab praktik".
-Fase 1 (Must) sudah selesai. Sekarang Fase 2 dan 3. Tugasnya **menambah**, bukan menulis ulang.
+moneytalk (dulu Budget HP; repo `moneypenny`): pelacak budget bergaya game (HP/XP/streak). Fokus produk: **literasi keuangan mahasiswa**; tracker adalah "lab praktik".
+Fase 1, 2, dan 3 sudah selesai (lihat 05-TASKS dan 09-TASKS-FASE2-3). Task baru tetap **menambah**, bukan menulis ulang.
 Daftar "Di luar scope" di 01-SPEC.md hanya berlaku untuk Fase 1.
 
 ## Stack dan struktur
