@@ -97,6 +97,18 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .field-amount input{font-size:clamp(26px,7vw,32px)}
 }
 
+/* Entry form: amount, note and date share one row; chips wrap in a single line. */
+@media (min-width:720px){
+  .entry-grid{
+    grid-template-columns:1.1fr 1.7fr .9fr;gap:16px 20px;align-items:end;
+    grid-template-areas:
+      "amount note date"
+      "cat    cat  cat";
+  }
+  .field-amount input{font-size:26px}
+  .chips{display:flex;flex-wrap:wrap}
+}
+
 @media (min-width:720px) and (max-width:1023px){
   .chart-pair{grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:28px;align-items:start}
 }
@@ -132,4 +144,10 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
 body.page-belajar main{
   max-width:640px;
   margin:0 auto
+}
+
+/* Reduced motion stays last so it overrides every transition above. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
