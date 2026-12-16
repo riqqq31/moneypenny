@@ -109,12 +109,7 @@ export const QUESTIONS = [
     id: 'q09',
     topic: 'belanja',
     text: 'Menurut Nadia dan Amna (2026), pengaruh FOMO secara parsial terhadap minat penggunaan PayLater adalah...',
-    options: [
-      'Sangat kuat dan dominan',
-      'Tidak signifikan',
-      'Selalu negatif',
-      'Tidak diteliti'
-    ],
+    options: ['Sangat kuat dan dominan', 'Tidak signifikan', 'Selalu negatif', 'Tidak diteliti'],
     answer: 1,
     placeholder: false
   },

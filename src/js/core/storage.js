@@ -26,7 +26,15 @@ export function fresh() {
       preInviteDismissedAt: null
     },
     notif: {
-      enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+      enabled: {
+        hp: true,
+        jatah: true,
+        streak: true,
+        'akhir-bulan': true,
+        review: true,
+        quest: true,
+        harian: true
+      },
       hpThresholds: [50, 20, 0],
       reminderTime: '20:00',
       shown: {},
@@ -59,18 +67,12 @@ export function normalize(raw) {
   } else {
     /* Reset hanya bagian yang rusak. Transaksi, budget, dan game utuh.
        Id materi yang tidak dikenal dibiarkan, tidak bikin error. */
-    const pre =
-      l.pre && typeof l.pre === 'object' && !Array.isArray(l.pre) ? l.pre : null;
-    const post =
-      l.post && typeof l.post === 'object' && !Array.isArray(l.post) ? l.post : null;
+    const pre = l.pre && typeof l.pre === 'object' && !Array.isArray(l.pre) ? l.pre : null;
+    const post = l.post && typeof l.post === 'object' && !Array.isArray(l.post) ? l.post : null;
     const lessons =
-      l.lessons && typeof l.lessons === 'object' && !Array.isArray(l.lessons)
-        ? l.lessons
-        : {};
+      l.lessons && typeof l.lessons === 'object' && !Array.isArray(l.lessons) ? l.lessons : {};
     const lastShownDate =
-      typeof l.lastShownDate === 'string' || l.lastShownDate === null
-        ? l.lastShownDate
-        : null;
+      typeof l.lastShownDate === 'string' || l.lastShownDate === null ? l.lastShownDate : null;
     const preInviteDismissedAt =
       typeof l.preInviteDismissedAt === 'string' || l.preInviteDismissedAt === null
         ? l.preInviteDismissedAt
@@ -79,7 +81,15 @@ export function normalize(raw) {
   }
 
   const defaultNotif = {
-    enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+    enabled: {
+      hp: true,
+      jatah: true,
+      streak: true,
+      'akhir-bulan': true,
+      review: true,
+      quest: true,
+      harian: true
+    },
     hpThresholds: [50, 20, 0],
     reminderTime: '20:00',
     shown: {},
@@ -100,11 +110,10 @@ export function normalize(raw) {
       Array.isArray(n.hpThresholds) && n.hpThresholds.every((v) => typeof v === 'number')
         ? [...n.hpThresholds]
         : [...defaultNotif.hpThresholds];
-    const reminderTime = typeof n.reminderTime === 'string' ? n.reminderTime : defaultNotif.reminderTime;
-    const shown =
-      n.shown && typeof n.shown === 'object' && !Array.isArray(n.shown) ? n.shown : {};
-    const last =
-      n.last && typeof n.last === 'object' && !Array.isArray(n.last) ? n.last : null;
+    const reminderTime =
+      typeof n.reminderTime === 'string' ? n.reminderTime : defaultNotif.reminderTime;
+    const shown = n.shown && typeof n.shown === 'object' && !Array.isArray(n.shown) ? n.shown : {};
+    const last = n.last && typeof n.last === 'object' && !Array.isArray(n.last) ? n.last : null;
     notif = { enabled, hpThresholds, reminderTime, shown, last };
   }
 

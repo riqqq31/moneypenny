@@ -91,7 +91,13 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     head.appendChild(el('span', 'd-date', dayLabel(k)));
 
     const stateLabel =
-      budget === null ? 'tanpa budget' : spent > budget ? 'lewat' : spent === 0 ? 'belum tersentuh' : 'aman';
+      budget === null
+        ? 'tanpa budget'
+        : spent > budget
+          ? 'lewat'
+          : spent === 0
+            ? 'belum tersentuh'
+            : 'aman';
     const chip = el('span', 'd-state' + (spent > budget ? ' over' : ''), stateLabel);
     head.appendChild(chip);
 
@@ -182,7 +188,8 @@ export function createWeekRail({ selectedDay, onSelectDay, onChange }) {
     top.appendChild(el('div', 'regret-num', pct + '%'));
 
     const cap = el('div', 'regret-cap');
-    cap.innerHTML = '<b>' + regrets.length + ' dari ' + txs.length + '</b> transaksi yang ingin dibatalkan';
+    cap.innerHTML =
+      '<b>' + regrets.length + ' dari ' + txs.length + '</b> transaksi yang ingin dibatalkan';
     top.appendChild(cap);
     host.appendChild(top);
 

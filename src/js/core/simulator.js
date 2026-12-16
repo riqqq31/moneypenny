@@ -10,26 +10,14 @@ function isFiniteNumber(v) {
 
 /* total = harga + harga × bunga flat per bulan × tenor + admin
    cicilan = total / tenor, dibulatkan ke atas ke rupiah penuh. */
-export function simulateInstallment({
-  price,
-  tenor,
-  monthlyRate,
-  admin = 0,
-  budget = null
-} = {}) {
+export function simulateInstallment({ price, tenor, monthlyRate, admin = 0, budget = null } = {}) {
   const errors = [];
 
   if (!isFiniteNumber(price) || price <= 0) {
     errors.push('Harga harus berupa angka lebih dari 0.');
   }
-  if (
-    !Number.isInteger(tenor) ||
-    tenor < SIMULATOR_TENOR_MIN ||
-    tenor > SIMULATOR_TENOR_MAX
-  ) {
-    errors.push(
-      `Tenor harus bilangan bulat ${SIMULATOR_TENOR_MIN}–${SIMULATOR_TENOR_MAX} bulan.`
-    );
+  if (!Number.isInteger(tenor) || tenor < SIMULATOR_TENOR_MIN || tenor > SIMULATOR_TENOR_MAX) {
+    errors.push(`Tenor harus bilangan bulat ${SIMULATOR_TENOR_MIN}–${SIMULATOR_TENOR_MAX} bulan.`);
   }
   if (!isFiniteNumber(monthlyRate) || monthlyRate < 0) {
     errors.push('Bunga flat per bulan wajib diisi dan tidak boleh negatif.');
@@ -46,9 +34,7 @@ export function simulateInstallment({
   const monthly = Math.ceil(total / tenor - 1e-9);
   const cashDiff = total - price;
   const budgetPct =
-    isFiniteNumber(budget) && budget > 0
-      ? Math.round((monthly / budget) * 100)
-      : null;
+    isFiniteNumber(budget) && budget > 0 ? Math.round((monthly / budget) * 100) : null;
 
   return {
     ok: true,
