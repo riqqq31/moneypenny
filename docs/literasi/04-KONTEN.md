@@ -12,7 +12,7 @@ export const QUESTIONS = [
 ];
 ```
 
-`source` berupa array kutipan lengkap. Saat ini hanya disimpan, belum dirender di UI.
+`source` berupa array kutipan lengkap, ditampilkan di bagian "Sumber" (terlipat) di halaman baca materi.
 
 ## Materi
 | id | Judul | Dipicu | Sumber |

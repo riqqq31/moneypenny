@@ -689,6 +689,16 @@ function renderRead(lesson) {
     root.appendChild(el('p', null, p));
   });
 
+  /* Kutipan lengkap dari artikel di materi/, dilipat supaya tidak menyela bacaan. */
+  if (lesson.source && lesson.source.length) {
+    const sources = el('details', 'study-sources');
+    sources.appendChild(el('summary', null, `Sumber (${lesson.source.length})`));
+    const list = el('ol');
+    lesson.source.forEach((s) => list.appendChild(el('li', null, s)));
+    sources.appendChild(list);
+    root.appendChild(sources);
+  }
+
   if (lesson.id === 'paylater') {
     const simLink = el('a', 'btn study-tool-link', 'Buka simulator cicilan paylater');
     simLink.href = href('belajar.html', { tool: 'cicilan' });

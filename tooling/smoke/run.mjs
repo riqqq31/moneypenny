@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LESSONS } from '../../src/js/content/lessons.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUTPUT = join(HERE, 'output');
@@ -574,7 +575,7 @@ const study = await cdp.evaluate(`(() => ({
 }))()`);
 check(
   'belajar renders the lesson list',
-  study.heading === 'Literasi keuangan' && study.cards === 7,
+  study.heading === 'Literasi keuangan' && study.cards === LESSONS.length,
   study
 );
 check(
@@ -610,7 +611,7 @@ check(
   'profile onboarding can be skipped',
   !skippedProfile.form &&
     skippedProfile.fillBtn &&
-    skippedProfile.cards === 7 &&
+    skippedProfile.cards === LESSONS.length &&
     skippedProfile.readLinks === 0 &&
     skippedProfile.summary.includes('Belum diisi'),
   skippedProfile
@@ -786,7 +787,7 @@ const unlocked = await cdp.evaluate(`(() => ({
   listButtons: document.querySelectorAll('.study-card button').length,
   score: (document.querySelector('.study-score-value') || {}).textContent || ''
 }))()`);
-check('pre-test unlocks the lessons', unlocked.readLinks === 7, unlocked.readLinks);
+check('pre-test unlocks the lessons', unlocked.readLinks === LESSONS.length, unlocked.readLinks);
 check('lesson list has no mark-as-read button', unlocked.listButtons === 0, unlocked.listButtons);
 check('list shows the pre-test score', unlocked.score.length > 0, unlocked.score);
 
@@ -928,6 +929,18 @@ await cdp.goto('/belajar.html?id=dana-darurat');
 const noToolLink = await cdp.evaluate(`!!document.querySelector('.study-tool-link')`);
 check('other lessons do not link to the simulator', noToolLink === false);
 
+const lessonSources = await cdp.evaluate(`(() => {
+  const d = document.querySelector('.study-sources');
+  return { shown: !!d, items: d ? d.querySelectorAll('li').length : 0, text: d ? d.textContent : '' };
+})()`);
+check(
+  'lesson shows its sources',
+  lessonSources.shown &&
+    lessonSources.items === LESSONS.find((l) => l.id === 'dana-darurat').source.length &&
+    lessonSources.text.includes('Khan'),
+  lessonSources
+);
+
 /* Hasil post-test tetap bisa dibuka lagi setelah halaman dimuat ulang. */
 await cdp.evaluate(`(() => {
   const raw = JSON.parse(localStorage.getItem('budget-hp.v1'));
@@ -1031,7 +1044,11 @@ check(
   studyMobile.overflow <= 1,
   studyMobile.overflow
 );
-check('belajar still lists lessons on mobile', studyMobile.cards === 7, studyMobile.cards);
+check(
+  'belajar still lists lessons on mobile',
+  studyMobile.cards === LESSONS.length,
+  studyMobile.cards
+);
 check('belajar keeps the profile summary on mobile', studyMobile.profile === true);
 
 await cdp.goto('/settings.html');
