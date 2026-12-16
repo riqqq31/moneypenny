@@ -21,6 +21,8 @@ body{
 
 ::selection{background:var(--amber);color:var(--board)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:0}
+/* Headings and main take focus from script (page load, skip link), never from Tab. */
+[tabindex="-1"]:focus{outline:none}
 input,select,button,textarea{caret-color:var(--amber)}
 *{scrollbar-width:thin;scrollbar-color:rgba(242,240,230,.22) transparent}
 ::-webkit-scrollbar{width:10px;height:10px}

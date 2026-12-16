@@ -37,15 +37,6 @@ h2 span{font:400 11px/1 var(--text);letter-spacing:.04em;text-transform:none;col
 .field>span:first-child em{font-style:normal;color:var(--chalk);letter-spacing:.1em}
 .field .opt{font:400 11px/1 var(--text);letter-spacing:.06em;text-transform:none;color:var(--dim)}
 
-@media (min-width:720px){
-  .entry-grid{
-    grid-template-columns:1.1fr 1.7fr .9fr;gap:16px 20px;align-items:end;
-    grid-template-areas:
-      "amount note date"
-      "cat    cat  cat";
-  }
-}
-
 .field-wrap{display:flex;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--control-line);
             transition:border-color .2s var(--ease)}
 /* The underline carries the field's rest state; focus adds the same 2px amber
@@ -63,9 +54,6 @@ input{
 .field-amount input{font:500 clamp(28px,8vw,36px)/1.25 var(--display);
                     letter-spacing:0;font-variant-numeric:tabular-nums}
 .field-amount .field-wrap i{font-size:15px;letter-spacing:.04em}
-@media (min-width:720px){
-  .field-amount input{font-size:26px}
-}
 input::placeholder{color:var(--placeholder);font-weight:400}
 input:focus{outline:none}
 input[aria-invalid="true"]{color:var(--rust-text)}
@@ -88,10 +76,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
 .chips label:hover{color:var(--chalk);border-color:var(--control-line-strong)}
 .chips input:checked + label{color:var(--chalk);border-color:var(--chalk);background:rgba(242,240,230,.08)}
 .chips input:focus-visible + label{outline:2px solid var(--amber);outline-offset:3px}
-
-@media (min-width:720px){
-  .chips{display:flex;flex-wrap:wrap}
-}
 
 .entry-after{margin-top:14px;font:400 13px/1.5 var(--text);color:var(--dim);min-height:1.5em}
 .entry-after b{color:var(--chalk);font-weight:600;font-variant-numeric:tabular-nums}

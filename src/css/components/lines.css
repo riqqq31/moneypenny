@@ -23,8 +23,7 @@
        color:var(--dim);border:1px solid var(--control-line);padding:5px 7px;white-space:nowrap}
 .l-tag.regret{color:var(--rust-text);border-color:rgba(224,90,68,.45)}
 .l-tag.worth{color:var(--amber);border-color:rgba(232,179,58,.4)}
-.line.is-regret .l-amt{color:var(--rust-text);text-decoration:line-through;
-                       text-decoration-thickness:1.5px}
+.line.is-regret .l-amt{color:var(--rust-text)}
 .l-edit{
   position:relative;
   grid-column:6;justify-self:end;

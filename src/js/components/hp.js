@@ -31,10 +31,11 @@ export function renderHP() {
 
   if (budget === null) {
     paintHp(num, '<small>Rp</small><span>—</span>', { unset: true });
-    math.textContent = 'Budget belum diatur untuk ' + monthLabel(mk) + '.';
-    $('bar-spent').textContent = spent ? 'terpakai ' + fmt(spent) : 'belum ada pengeluaran';
-    $('bar-budget').textContent = 'belum ada budget bulanan';
-    $('bar-spent').classList.remove('bad');
+    math.textContent =
+      'Budget belum diatur untuk ' +
+      monthLabel(mk) +
+      '.' +
+      (spent ? ' Terpakai ' + fmt(spent) + '.' : '');
     bar.classList.remove('over');
     bar.classList.add('is-unset');
     bar.setAttribute(
@@ -60,13 +61,13 @@ export function renderHP() {
   }
 
   math.innerHTML =
-    '<b>' + fmt(budget) + '</b> budget bulanan &nbsp;−&nbsp; <s>' + fmt(spent) + '</s> terpakai';
-
-  $('bar-spent').textContent = hp < 0 ? 'lewat ' + fmt(-hp) : 'terpakai ' + fmt(spent);
-  $('bar-budget').textContent = 'budget ' + fmt(budget);
+    '<b>' +
+    fmt(budget) +
+    '</b> budget bulanan &nbsp;−&nbsp; <span class="spent">' +
+    fmt(spent) +
+    '</span> terpakai';
 
   bar.classList.toggle('over', hp < 0);
-  $('bar-spent').classList.toggle('bad', hp < 0);
   fill.style.width = (ratio * 100).toFixed(2) + '%';
   edge.style.left = (ratio * 100).toFixed(2) + '%';
 
