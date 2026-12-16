@@ -12,7 +12,7 @@ import {
   todayKey,
   weekdayShort
 } from './date.js';
-import { reasonFor } from './literacy.js';
+import { pickLesson } from './literacy.js';
 
 const NOTICE_PRIORITY = ['hp', 'jatah', 'streak', 'akhir-bulan', 'review', 'quest', 'harian'];
 
@@ -65,6 +65,20 @@ function isTimeAtOrAfter(now, timeStr) {
   return now.getHours() > h || (now.getHours() === h && now.getMinutes() >= m);
 }
 
+/* Id materi yang benar-benar tampil sebagai kartu di Board hari ini. */
+function activeLessonCard(db, today) {
+  const l = db.learning || {};
+  if (!l.pre) return null; /* yang tampil adalah ajakan pre-test */
+  const lessons = l.lessons || {};
+  const shownId = Object.keys(lessons).find((k) => {
+    const lesson = lessons[k];
+    return lesson && lesson.shownAt === today && !lesson.readAt && lesson.dismissedAt !== today;
+  });
+  if (shownId) return shownId;
+  const picked = pickLesson(db, today);
+  return picked ? picked.lessonId : null;
+}
+
 /* Teks banner untuk setiap id notifikasi. Tanpa nominal uang (F5). */
 export function noticeText(id) {
   return NOTICE_TEXT[id] || '';
@@ -93,8 +107,8 @@ export function pickNotice(db, today = todayKey(), now = new Date()) {
   const daysRemaining = daysInMonth(mk) - dayOfMonth(today) + 1;
   const hp = hasBudget ? hpThisMonth(db, mk) : null;
 
-  /* Kalau kartu materi dana-darurat sedang tampil, lewati hp. */
-  const danaDaruratActive = reasonFor(db, 'dana-darurat', today) !== '';
+  /* Hanya lewati hp kalau kartu materi dana-darurat benar-benar sedang tampil. */
+  const danaDaruratActive = activeLessonCard(db, today) === 'dana-darurat';
 
   for (const id of NOTICE_PRIORITY) {
     if (!enabled[id]) continue;

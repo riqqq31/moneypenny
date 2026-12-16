@@ -143,6 +143,13 @@ test('pickNotice hp cooldown: sekali per ambang per bulan', () => {
 
 test('pickNotice hp dilewati kalau kartu dana-darurat aktif', () => {
   const db = dbWith();
+  db.learning.pre = {
+    score: 40,
+    correct: 4,
+    total: 10,
+    answers: {},
+    takenAt: '2026-12-01'
+  };
   db.transactions.push({
     id: 't1',
     amount: 4900000,
@@ -151,10 +158,44 @@ test('pickNotice hp dilewati kalau kartu dana-darurat aktif', () => {
     regretTag: 'worth',
     createdAt: 1
   });
-  // dana-darurat aktif (HP ≤ 20%) → hp dilewati
+  // dana-darurat aktif (HP ≤ 20%) dan kartunya tampil → hp dilewati
   const res = pickNotice(db, '2026-12-10', new Date('2026-12-10T08:00:00'));
   // Tidak ada notifikasi lain yang cocok → null
   assert.equal(res, null);
+});
+
+test('pickNotice hp tetap tampil saat HP ≤ 20% kalau kartu dana-darurat tidak tampil', () => {
+  const db = dbWith();
+  db.transactions.push({
+    id: 't1',
+    amount: 4900000,
+    category: 'food',
+    date: '2026-12-09',
+    regretTag: 'worth',
+    createdAt: 1
+  });
+  // Pre-test belum dikerjakan: kartu yang tampil adalah ajakan pre-test → hp tampil.
+  const res = pickNotice(db, '2026-12-10', new Date('2026-12-10T08:00:00'));
+  assert.equal(res.id, 'hp');
+  assert.equal(res.key, 'hp:20');
+
+  // Sudah pre-test dan dana-darurat sudah dibaca → tidak ada kartu dana-darurat → hp tampil.
+  db.learning.pre = {
+    score: 40,
+    correct: 4,
+    total: 10,
+    answers: {},
+    takenAt: '2026-12-01'
+  };
+  db.learning.lessons['dana-darurat'] = {
+    shownAt: '2026-12-09',
+    readAt: '2026-12-09',
+    dismissedAt: null
+  };
+  db.learning.lastShownDate = '2026-12-09';
+  const res2 = pickNotice(db, '2026-12-10', new Date('2026-12-10T08:00:00'));
+  assert.equal(res2.id, 'hp');
+  assert.equal(res2.key, 'hp:20');
 });
 
 test('pickNotice jatah: belanja hari ini > alokasi harian', () => {
@@ -208,6 +249,13 @@ test('pickNotice jatah cooldown 1 hari', () => {
 
 test('pickNotice streak: streak > 0 dan HP ≤ 20% budget', () => {
   const db = dbWith();
+  db.learning.pre = {
+    score: 40,
+    correct: 4,
+    total: 10,
+    answers: {},
+    takenAt: '2026-12-01'
+  };
   db.game.streak = 5;
   db.transactions.push({
     id: 't1',
@@ -217,13 +265,20 @@ test('pickNotice streak: streak > 0 dan HP ≤ 20% budget', () => {
     regretTag: 'worth',
     createdAt: 1
   });
-  // HP = 100000 = 2% ≤ 20%, tidak ada belanja hari 10 → streak
+  // HP = 100000 = 2% ≤ 20%, kartu dana-darurat tampil (hp dilewati), streak → streak
   const res = pickNotice(db, '2026-12-10', new Date('2026-12-10T08:00:00'));
   assert.equal(res.id, 'streak');
 });
 
 test('pickNotice streak dilewati kalau streak = 0', () => {
   const db = dbWith();
+  db.learning.pre = {
+    score: 40,
+    correct: 4,
+    total: 10,
+    answers: {},
+    takenAt: '2026-12-01'
+  };
   db.game.streak = 0;
   db.transactions.push({
     id: 't1',
