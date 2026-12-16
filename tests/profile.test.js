@@ -101,8 +101,8 @@ test('orderLessons tidak memutasi masukan dan aman kalau materi target tidak ada
   assert.notEqual(result, LESSONS);
 
   const withoutTargets = [{ id: 'paylater' }, { id: 'dana-darurat' }];
-  assert.deepEqual(
-    ids(orderLessons(withoutTargets, { source: 'kiriman', housing: 'kos' })),
-    ['paylater', 'dana-darurat']
-  );
+  assert.deepEqual(ids(orderLessons(withoutTargets, { source: 'kiriman', housing: 'kos' })), [
+    'paylater',
+    'dana-darurat'
+  ]);
 });

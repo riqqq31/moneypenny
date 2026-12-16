@@ -58,9 +58,7 @@ function xpClaimsLeft(db, week) {
 /* Ada hari yang sudah lewat minggu ini (≥ startDate) tanpa transaksi. */
 function hasNoSpendDay(db, today) {
   const week = weekKey(today);
-  const start = isDateKey(db.settings && db.settings.startDate)
-    ? db.settings.startDate
-    : week;
+  const start = isDateKey(db.settings && db.settings.startDate) ? db.settings.startDate : week;
   let d = week < start ? start : week;
   const end = addDays(today, -1);
   while (d <= end) {

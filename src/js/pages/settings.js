@@ -98,7 +98,9 @@ form.addEventListener('submit', (e) => {
   commit();
 
   saved.hidden = false;
-  setTimeout(() => { saved.hidden = true; }, 1500);
+  setTimeout(() => {
+    saved.hidden = true;
+  }, 1500);
 });
 
 icsBtn.addEventListener('click', () => {

@@ -52,8 +52,7 @@ const TRIGGERS = [
   {
     id: 'dana-darurat',
     reason: 'Sisa HP ≤ 20% dari budget',
-    check: (recent, db, mk, budget) =>
-      budget !== null && hpThisMonth(db, mk) <= 0.2 * budget
+    check: (recent, db, mk, budget) => budget !== null && hpThisMonth(db, mk) <= 0.2 * budget
   },
   {
     id: 'impulsive-buying',
@@ -129,7 +128,9 @@ export function postTestSyarat(db, today) {
   const missing = [];
   const readCount = Object.values(db.learning.lessons || {}).filter((x) => x.readAt).length;
   if (readCount < LITERACY_MIN_LESSONS_READ) {
-    missing.push(`Minimal ${LITERACY_MIN_LESSONS_READ} materi dibaca (${readCount}/${LITERACY_MIN_LESSONS_READ})`);
+    missing.push(
+      `Minimal ${LITERACY_MIN_LESSONS_READ} materi dibaca (${readCount}/${LITERACY_MIN_LESSONS_READ})`
+    );
   }
   const pre = db.learning.pre;
   if (!pre || !pre.takenAt) {

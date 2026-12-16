@@ -198,13 +198,19 @@ test('computeScore: round(benar / total * 100)', () => {
     { id: 'q3', answer: 2 }
   ];
   assert.deepEqual(computeScore({ q1: 0, q2: 1, q3: 2 }, questions), {
-    score: 100, correct: 3, total: 3
+    score: 100,
+    correct: 3,
+    total: 3
   });
   assert.deepEqual(computeScore({ q1: 0, q2: 9, q3: 9 }, questions), {
-    score: 33, correct: 1, total: 3
+    score: 33,
+    correct: 1,
+    total: 3
   });
   assert.deepEqual(computeScore({ q1: 9, q2: 9, q3: 9 }, questions), {
-    score: 0, correct: 0, total: 3
+    score: 0,
+    correct: 0,
+    total: 3
   });
 });
 
@@ -231,7 +237,15 @@ test('postTestSyarat: belum 5 materi dibaca', () => {
 
 test('postTestSyarat: pre-test belum dikerjakan', () => {
   const db = baseDb({
-    learning: { lessons: { a: { readAt: '1' }, b: { readAt: '2' }, c: { readAt: '3' }, d: { readAt: '4' }, e: { readAt: '5' } } }
+    learning: {
+      lessons: {
+        a: { readAt: '1' },
+        b: { readAt: '2' },
+        c: { readAt: '3' },
+        d: { readAt: '4' },
+        e: { readAt: '5' }
+      }
+    }
   });
   const r = postTestSyarat(db, TODAY);
   assert.equal(r.allowed, false);
@@ -242,7 +256,13 @@ test('postTestSyarat: kurang dari 14 hari sejak pre-test', () => {
   const db = baseDb({
     learning: {
       pre: { takenAt: '2026-12-05' }, // 8 hari sebelum 2026-12-13
-      lessons: { a: { readAt: '1' }, b: { readAt: '2' }, c: { readAt: '3' }, d: { readAt: '4' }, e: { readAt: '5' } }
+      lessons: {
+        a: { readAt: '1' },
+        b: { readAt: '2' },
+        c: { readAt: '3' },
+        d: { readAt: '4' },
+        e: { readAt: '5' }
+      }
     }
   });
   const r = postTestSyarat(db, TODAY);
@@ -254,7 +274,13 @@ test('postTestSyarat: terpenuhi (5 materi + 14 hari)', () => {
   const db = baseDb({
     learning: {
       pre: { takenAt: '2026-11-29' }, // 14 hari sebelum 2026-12-13
-      lessons: { a: { readAt: '1' }, b: { readAt: '2' }, c: { readAt: '3' }, d: { readAt: '4' }, e: { readAt: '5' } }
+      lessons: {
+        a: { readAt: '1' },
+        b: { readAt: '2' },
+        c: { readAt: '3' },
+        d: { readAt: '4' },
+        e: { readAt: '5' }
+      }
     }
   });
   assert.deepEqual(postTestSyarat(db, TODAY), { allowed: true, missing: [] });

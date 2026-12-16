@@ -21,12 +21,7 @@ export function renderBoardToday() {
     return;
   }
   const sum = txs.reduce((s, t) => s + t.amount, 0);
-  host.innerHTML =
-    '<b>' +
-    txs.length +
-    ' transaksi</b> hari ini · <b>' +
-    fmt(sum) +
-    '</b>';
+  host.innerHTML = '<b>' + txs.length + ' transaksi</b> hari ini · <b>' + fmt(sum) + '</b>';
 }
 
 /**
@@ -40,9 +35,7 @@ export function renderToday({ lastAddedId = null, onEdit }) {
   const txs = db.transactions.filter((t) => t.date === today).sort(txTodaySort);
 
   clear(list);
-  $('lines-count').textContent = txs.length
-    ? txs.length + ' transaksi'
-    : '';
+  $('lines-count').textContent = txs.length ? txs.length + ' transaksi' : '';
 
   if (!txs.length) {
     const empty = el('li', 'empty');

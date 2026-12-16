@@ -424,8 +424,7 @@ const settingsLayout = await cdp.evaluate(`(() => {
 })()`);
 check(
   'settings content is centered on desktop',
-  settingsLayout.width >= 600 &&
-    Math.abs(settingsLayout.left - settingsLayout.right) <= 1,
+  settingsLayout.width >= 600 && Math.abs(settingsLayout.left - settingsLayout.right) <= 1,
   settingsLayout
 );
 
@@ -569,13 +568,24 @@ const study = await cdp.evaluate(`(() => ({
   skip: !!([...document.querySelectorAll('.profile-actions button')].find((b) => b.textContent === 'Lewati')),
   nav: document.querySelector('[data-nav="belajar"]').getAttribute('aria-current')
 }))()`);
-check('belajar renders the lesson list', study.heading === 'Literasi keuangan' && study.cards === 7, study);
-check('belajar locks lessons before the pre-test', study.invite === 1 && study.readLinks === 0, study);
+check(
+  'belajar renders the lesson list',
+  study.heading === 'Literasi keuangan' && study.cards === 7,
+  study
+);
+check(
+  'belajar locks lessons before the pre-test',
+  study.invite === 1 && study.readLinks === 0,
+  study
+);
 check('belajar nav marks current page', study.nav === 'page', study.nav);
 check(
   'profile onboarding appears before the pre-test',
-  study.onboarding && study.profileQuestions === 2 && study.sources === 4 &&
-    study.housings === 2 && study.skip,
+  study.onboarding &&
+    study.profileQuestions === 2 &&
+    study.sources === 4 &&
+    study.housings === 2 &&
+    study.skip,
   study
 );
 
@@ -594,8 +604,11 @@ const skippedProfile = await cdp.evaluate(`(() => ({
 }))()`);
 check(
   'profile onboarding can be skipped',
-  !skippedProfile.form && skippedProfile.fillBtn && skippedProfile.cards === 7 &&
-    skippedProfile.readLinks === 0 && skippedProfile.summary.includes('Belum diisi'),
+  !skippedProfile.form &&
+    skippedProfile.fillBtn &&
+    skippedProfile.cards === 7 &&
+    skippedProfile.readLinks === 0 &&
+    skippedProfile.summary.includes('Belum diisi'),
   skippedProfile
 );
 
@@ -791,11 +804,7 @@ const quests = await cdp.evaluate(`(() => ({
   cards: document.querySelectorAll('.study-quest-card').length,
   enabled: document.querySelectorAll('.study-quest-card .btn:not(:disabled)').length
 }))()`);
-check(
-  'weekly quest section lists four quests',
-  quests.cards === 4 && quests.enabled >= 1,
-  quests
-);
+check('weekly quest section lists four quests', quests.cards === 4 && quests.enabled >= 1, quests);
 
 for (const title of ['Sisihkan 10%', 'Cek 3 langganan']) {
   await cdp.evaluate(`(() => {
@@ -820,7 +829,11 @@ check(
   claimedQuests.xp === 10 && claimedQuests.claims.length === 2 && claimedQuests.done === 2,
   claimedQuests
 );
-check('header XP updates after quest claims', claimedQuests.headerXp === '10', claimedQuests.headerXp);
+check(
+  'header XP updates after quest claims',
+  claimedQuests.headerXp === '10',
+  claimedQuests.headerXp
+);
 
 /* Simulator cicilan (F9): tanpa bunga default, tidak disimpan, error bukan NaN. */
 await cdp.goto('/belajar.html?tool=cicilan');
@@ -834,8 +847,11 @@ const simReady = await cdp.evaluate(`(() => ({
 }))()`);
 check(
   'simulator renders with empty inputs and no default rate',
-  simReady.heading === 'Simulator cicilan paylater' && simReady.fields === 4 &&
-    simReady.price === '' && simReady.rate === '' && simReady.admin === '',
+  simReady.heading === 'Simulator cicilan paylater' &&
+    simReady.fields === 4 &&
+    simReady.price === '' &&
+    simReady.rate === '' &&
+    simReady.admin === '',
   simReady
 );
 check(
@@ -920,7 +936,8 @@ const storedPost = await cdp.evaluate(`(() => ({
 }))()`);
 check(
   'stored post-test shows pre, post, diff and key',
-  storedPost.text.includes('Skor pre-test') && storedPost.text.includes('Selisih') &&
+  storedPost.text.includes('Skor pre-test') &&
+    storedPost.text.includes('Selisih') &&
     storedPost.keys === 10,
   storedPost.keys
 );
@@ -960,7 +977,11 @@ const studyMobile = await cdp.evaluate(`(() => ({
   cards: document.querySelectorAll('.study-card').length,
   profile: !!document.querySelector('.study-profile')
 }))()`);
-check('belajar has no horizontal overflow on mobile', studyMobile.overflow <= 1, studyMobile.overflow);
+check(
+  'belajar has no horizontal overflow on mobile',
+  studyMobile.overflow <= 1,
+  studyMobile.overflow
+);
 check('belajar still lists lessons on mobile', studyMobile.cards === 7, studyMobile.cards);
 check('belajar keeps the profile summary on mobile', studyMobile.profile === true);
 
@@ -1022,7 +1043,13 @@ await cdp.send('Emulation.setDeviceMetricsOverride', {
   mobile: true
 });
 const narrow = {};
-for (const path of ['/index.html', '/week.html', '/belajar.html', '/belajar.html?tool=cicilan', '/settings.html']) {
+for (const path of [
+  '/index.html',
+  '/week.html',
+  '/belajar.html',
+  '/belajar.html?tool=cicilan',
+  '/settings.html'
+]) {
   await cdp.goto(path);
   narrow[path] = await cdp.evaluate(
     `document.documentElement.scrollWidth - document.documentElement.clientWidth`
@@ -1070,8 +1097,7 @@ writeFileSync(join(OUTPUT, 'desktop.png'), Buffer.from(desktopShot.data, 'base64
 /* Import backup lama lewat UI: file Fase 1 (tanpa learning/notif/quests/profile). */
 const [yy, mm] = seed.mk.split('-').map(Number);
 const prevMonth = new Date(yy, mm - 2, 1);
-const prevKey =
-  prevMonth.getFullYear() + '-' + String(prevMonth.getMonth() + 1).padStart(2, '0');
+const prevKey = prevMonth.getFullYear() + '-' + String(prevMonth.getMonth() + 1).padStart(2, '0');
 const legacyPath = join(OUTPUT, 'legacy-backup.json');
 writeFileSync(
   legacyPath,

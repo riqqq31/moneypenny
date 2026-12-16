@@ -132,7 +132,13 @@ test('normalize mempertahankan id materi yang tidak dikenal di lessons', () => {
 
 test('round-trip export/import mempertahankan learning', () => {
   const db = normalize(validBackup());
-  db.learning.pre = { score: 70, correct: 7, total: 10, answers: { q01: 0 }, takenAt: '2026-12-14' };
+  db.learning.pre = {
+    score: 70,
+    correct: 7,
+    total: 10,
+    answers: { q01: 0 },
+    takenAt: '2026-12-14'
+  };
   const exported = JSON.stringify(db);
   const imported = normalize(JSON.parse(exported));
   assert.equal(imported.learning.pre.score, 70);
@@ -143,7 +149,13 @@ test('round-trip export/import mempertahankan learning', () => {
 test('fresh memiliki notif dan quests default', () => {
   const db = fresh();
   assert.deepEqual(db.notif.enabled, {
-    hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true
+    hp: true,
+    jatah: true,
+    streak: true,
+    'akhir-bulan': true,
+    review: true,
+    quest: true,
+    harian: true
   });
   assert.deepEqual(db.notif.hpThresholds, [50, 20, 0]);
   assert.equal(db.notif.reminderTime, '20:00');
@@ -155,7 +167,15 @@ test('fresh memiliki notif dan quests default', () => {
 test('normalize mempertahankan notif dan quests yang valid', () => {
   const raw = validBackup();
   raw.notif = {
-    enabled: { hp: false, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+    enabled: {
+      hp: false,
+      jatah: true,
+      streak: true,
+      'akhir-bulan': true,
+      review: true,
+      quest: true,
+      harian: true
+    },
     hpThresholds: [30, 10, 0],
     reminderTime: '19:00',
     shown: { 'hp:20': '2026-12-18' },
@@ -176,7 +196,13 @@ test('normalize menambahkan notif dan quests default pada backup lama tanpa kedu
   const raw = validBackup();
   const db = normalize(raw);
   assert.deepEqual(db.notif.enabled, {
-    hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true
+    hp: true,
+    jatah: true,
+    streak: true,
+    'akhir-bulan': true,
+    review: true,
+    quest: true,
+    harian: true
   });
   assert.deepEqual(db.notif.hpThresholds, [50, 20, 0]);
   assert.equal(db.notif.reminderTime, '20:00');
@@ -192,7 +218,15 @@ test('normalize reset hanya notif yang rusak, data lain utuh', () => {
   raw.notif = 'bukan-objek';
   const db = normalize(raw);
   assert.deepEqual(db.notif, {
-    enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+    enabled: {
+      hp: true,
+      jatah: true,
+      streak: true,
+      'akhir-bulan': true,
+      review: true,
+      quest: true,
+      harian: true
+    },
     hpThresholds: [50, 20, 0],
     reminderTime: '20:00',
     shown: {},
@@ -203,7 +237,11 @@ test('normalize reset hanya notif yang rusak, data lain utuh', () => {
   assert.equal(db.game.xp, 120);
   assert.equal(db.settings.startDate, '2026-01-01');
   assert.deepEqual(db.learning, {
-    pre: null, post: null, lessons: {}, lastShownDate: null, preInviteDismissedAt: null
+    pre: null,
+    post: null,
+    lessons: {},
+    lastShownDate: null,
+    preInviteDismissedAt: null
   });
 });
 
@@ -213,7 +251,13 @@ test('normalize reset hanya quests yang rusak, data lain utuh', () => {
   const db = normalize(raw);
   assert.deepEqual(db.quests, { claims: [] });
   assert.deepEqual(db.notif.enabled, {
-    hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true
+    hp: true,
+    jatah: true,
+    streak: true,
+    'akhir-bulan': true,
+    review: true,
+    quest: true,
+    harian: true
   });
   assert.equal(db.transactions.length, 1);
   assert.equal(db.game.xp, 120);
@@ -221,10 +265,22 @@ test('normalize reset hanya quests yang rusak, data lain utuh', () => {
 
 test('normalize reset bagian notif yang rusak dari dalam objek', () => {
   const raw = validBackup();
-  raw.notif = { enabled: 'rusak', hpThresholds: [50, 20, 0], reminderTime: '20:00', shown: {}, last: null };
+  raw.notif = {
+    enabled: 'rusak',
+    hpThresholds: [50, 20, 0],
+    reminderTime: '20:00',
+    shown: {},
+    last: null
+  };
   const db = normalize(raw);
   assert.deepEqual(db.notif.enabled, {
-    hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true
+    hp: true,
+    jatah: true,
+    streak: true,
+    'akhir-bulan': true,
+    review: true,
+    quest: true,
+    harian: true
   });
   assert.deepEqual(db.notif.hpThresholds, [50, 20, 0]);
   assert.equal(db.notif.reminderTime, '20:00');
@@ -273,7 +329,15 @@ test('normalize reset hanya profile yang rusak, data lain utuh', () => {
       preInviteDismissedAt: null
     };
     raw.notif = {
-      enabled: { hp: false, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+      enabled: {
+        hp: false,
+        jatah: true,
+        streak: true,
+        'akhir-bulan': true,
+        review: true,
+        quest: true,
+        harian: true
+      },
       hpThresholds: [50, 20, 0],
       reminderTime: '20:00',
       shown: {},
