@@ -5,7 +5,9 @@ import { db, commit } from '../core/store.js';
 import { todayKey } from '../core/date.js';
 import { el, clear } from '../ui/dom.js';
 
-export function renderNoticeBanner(host) {
+/* onClose, kalau ada, menggantikan render ulang setelah banner ditutup, supaya
+   halaman bisa sekaligus menampilkan kartu berikutnya di tempat yang sama. */
+export function renderNoticeBanner(host, { onClose } = {}) {
   const today = todayKey();
   clear(host);
   host.hidden = true;
@@ -39,7 +41,8 @@ export function renderNoticeBanner(host) {
   close.addEventListener('click', () => {
     db.notif.last = { date: today, id: notice.id, dismissed: true };
     commit();
-    renderNoticeBanner(host);
+    if (onClose) onClose();
+    else renderNoticeBanner(host);
   });
   actions.appendChild(close);
   banner.appendChild(actions);

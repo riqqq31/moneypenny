@@ -11,7 +11,7 @@ import { createWeekRail } from '../components/week.js';
 import { todayKey } from '../core/date.js';
 import { fmt } from '../core/format.js';
 import { db } from '../core/store.js';
-import { $, announce, motion } from '../ui/dom.js';
+import { $, announce, clear, motion } from '../ui/dom.js';
 import { boot, onVisible } from '../ui/boot.js';
 import { href, query, queryDay, setQuery } from '../ui/url.js';
 
@@ -32,10 +32,21 @@ function onEdit(id) {
   window.location.href = href('add.html', { id });
 }
 
+/* Satu kartu di atas tombol tambah: banner notifikasi dulu, kartu literasi
+   setelah banner ditutup atau kalau hari ini tidak ada banner. */
+function renderCards() {
+  renderNoticeBanner(bannerHost, { onClose: renderCards });
+  if (bannerHost.hidden) {
+    renderLiteracyCard(cardHost);
+  } else {
+    clear(cardHost);
+    cardHost.hidden = true;
+  }
+}
+
 function refresh() {
   renderHP();
-  renderNoticeBanner(bannerHost);
-  renderLiteracyCard(cardHost);
+  renderCards();
   renderBoardToday();
   renderToday({ lastAddedId, onEdit });
   renderInsights();

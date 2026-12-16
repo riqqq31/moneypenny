@@ -211,10 +211,13 @@ function renderQuests() {
     const actions = el('div', 'study-quest-actions');
     if (!q.claimed) {
       actions.appendChild(el('span', 'study-quest-xp', q.xp > 0 ? `+${q.xp} XP` : 'Tanpa XP'));
-      const btn = el('button', 'btn primary', 'Klaim');
-      btn.disabled = !q.canClaim;
-      btn.addEventListener('click', () => onClaimQuest(q.id));
-      actions.appendChild(btn);
+      /* Tombol hanya muncul kalau bisa diklaim; status di kiri sudah
+         menjelaskan misi yang belum memenuhi syarat. */
+      if (q.canClaim) {
+        const btn = el('button', 'btn primary', 'Klaim');
+        btn.addEventListener('click', () => onClaimQuest(q.id));
+        actions.appendChild(btn);
+      }
     }
     card.appendChild(actions);
     list.appendChild(card);
@@ -357,11 +360,11 @@ function renderProfileSection() {
   const box = el('section', 'study-profile study-profile-summary');
   box.appendChild(el('h2', null, 'Profil mahasiswa'));
   if (profile) {
-    const summary = `${optionLabel(PROFILE_SOURCES, profile.source)} · ${optionLabel(
-      PROFILE_HOUSINGS,
-      profile.housing
-    )}`;
-    box.appendChild(el('p', 'study-profile-note', `Sumber uang: ${summary}`));
+    const source = optionLabel(PROFILE_SOURCES, profile.source);
+    const housing = optionLabel(PROFILE_HOUSINGS, profile.housing);
+    box.appendChild(
+      el('p', 'study-profile-note', `Sumber uang: ${source} · Tempat tinggal: ${housing}`)
+    );
     const edit = el('button', 'btn', 'Ubah profil');
     edit.type = 'button';
     edit.addEventListener('click', () => {
@@ -445,25 +448,25 @@ function renderList() {
     if (lesson.placeholder) {
       info.appendChild(el('span', 'study-placeholder', 'Contoh, belum divalidasi'));
     }
-    const readAt = lessonsMap[lesson.id]?.readAt;
-    info.appendChild(el('span', 'study-status', readAt ? 'Dibaca' : 'Belum dibaca'));
     card.appendChild(info);
 
-    const actions = el('div', 'study-card-actions');
-
-    if (!preInvite) {
-      const readBtn = el('a', 'btn', 'Baca');
-      readBtn.href = href('belajar.html', { id: lesson.id });
-      actions.appendChild(readBtn);
-    } else {
-      const locked = el('button', 'btn quiet', 'Baca');
-      locked.disabled = true;
-      actions.appendChild(locked);
+    /* Terkunci: judul saja. Judul daftar dan catatan di atasnya sudah
+       menjelaskan kenapa, jadi tidak perlu tombol mati di tiap kartu. */
+    if (preInvite) {
+      list.appendChild(card);
+      return;
     }
+
+    const readAt = lessonsMap[lesson.id]?.readAt;
+    info.appendChild(el('span', 'study-status', readAt ? 'Dibaca' : 'Belum dibaca'));
+
+    const actions = el('div', 'study-card-actions');
+    const readBtn = el('a', 'btn', 'Baca');
+    readBtn.href = href('belajar.html', { id: lesson.id });
+    actions.appendChild(readBtn);
 
     if (!readAt) {
       const done = el('button', 'btn primary', 'Selesai baca');
-      done.disabled = preInvite;
       done.addEventListener('click', () => markRead(lesson.id));
       actions.appendChild(done);
     }

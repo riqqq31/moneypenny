@@ -41,8 +41,7 @@
            overflow-wrap:anywhere}
 .item-amt{font:500 16px/1 var(--display);letter-spacing:.02em;font-variant-numeric:tabular-nums;
           white-space:nowrap}
-.item.is-regret .item-amt{color:var(--rust-text);text-decoration:line-through;
-                          text-decoration-thickness:1.5px}
+.item.is-regret .item-amt{color:var(--rust-text)}
 .i-tags{display:flex;gap:6px;margin-top:9px;padding-left:76px}
 .tag-btn{
   background:none;border:1px solid var(--control-line);color:var(--dim);cursor:pointer;

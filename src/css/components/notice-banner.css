@@ -5,4 +5,4 @@
 .notice-banner{border:1px solid var(--rule-strong);border-radius:8px;padding:10px 12px;margin-top:12px;background:var(--board-hi)}
 .notice-banner p{margin:0 0 8px 0;font:400 13px/1.5 var(--text);color:var(--chalk)}
 .notice-banner-actions{display:flex;justify-content:flex-end}
-.notice-banner-actions .btn{min-height:auto;padding:8px 14px;font-size:10px}
+.notice-banner-actions .btn{min-height:auto;padding:8px 14px;font-size:11px}

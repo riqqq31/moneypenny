@@ -21,8 +21,7 @@
 
 .hp-math{font:400 14px/1.5 var(--text);color:var(--dim)}
 .hp-math b{font-weight:600;color:var(--chalk);font-variant-numeric:tabular-nums}
-.hp-math s{color:var(--rust-text);text-decoration-thickness:1.5px;text-underline-offset:2px;
-           font-variant-numeric:tabular-nums}
+.hp-math .spent{color:var(--rust-text);font-variant-numeric:tabular-nums}
 .hp-math .over{color:var(--rust-text)}
 
 .bar{position:relative;height:30px;margin-top:20px;overflow:hidden;
@@ -49,12 +48,6 @@
 .bar.over .bar-fill{display:none}
 .bar.over .bar-edge{display:none}
 .bar.is-unset .bar-edge{display:none}
-
-.bar-scale{display:flex;justify-content:space-between;gap:18px;margin-top:7px;
-           font:500 11px/1.4 var(--display);letter-spacing:.14em;
-           text-transform:uppercase;color:var(--dim)}
-.bar-scale span:nth-child(2){margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
-.bar-scale .bad{color:var(--rust-text)}
 
 .ramp{display:flex;align-items:flex-end;gap:3px;height:32px;margin-top:18px}
 .ramp i{display:block;width:6px;background:rgba(242,240,230,.16);
