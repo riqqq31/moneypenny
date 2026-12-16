@@ -97,7 +97,7 @@ Confirmed rules:
   materi topik mahasiswa (termasuk waspada pinjol ilegal, paylater, investasi bodong),
   dan skor literasi (Pemula 0–39, Menengah 40–69, Mahir 70–100) yang terpisah dari
   level XP. Post-test hanya dibuka setelah minimal 5 materi dibaca dan 14 hari sejak
-  pre-test. Materi dan soal diambil dari enam artikel jurnal di folder `materi/`
+  pre-test. Materi dan soal diambil dari artikel jurnal dan dokumen OJK di folder `materi/`
   dengan kutipan tersimpan di `source`; saran Regret Coach masih placeholder.
 - In-app notifications (fase 2): one dismissible banner on the Board at most once per
   day, computed when the app opens, in priority order `hp`, `jatah`, `streak`,
