@@ -60,6 +60,11 @@
 .study-answer-text{margin:0 0 4px 0;font:600 14px/1.45 var(--text);color:var(--chalk)}
 .study-answer-right{margin:0;font:400 13px/1.45 var(--text);color:var(--dim)}
 .study-answer-right b{color:var(--chalk)}
+.study-answer-mine{margin:0 0 2px 0;font:400 13px/1.45 var(--text);color:var(--dim)}
+.study-answer-mine b{color:var(--chalk)}
+.study-answer-card.is-right .study-answer-mark{color:var(--amber)}
+.study-answer-card.is-wrong .study-answer-mark{color:var(--rust-text)}
+.study-answer-lesson{display:inline-block;margin-top:6px;font:500 13px/1.45 var(--text);color:var(--chalk)}
 .study-note{margin:14px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
 
 .study-post{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
