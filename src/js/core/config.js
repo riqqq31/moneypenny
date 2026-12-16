@@ -10,20 +10,20 @@ export const STORAGE_KEY = 'budget-hp.v1';
 export const XP_MONTH_CAP = 100;
 
 export const CATEGORIES = [
-  ['food', 'Food'],
-  ['transport', 'Transport'],
-  ['shopping', 'Shopping'],
-  ['fun', 'Fun'],
-  ['bills', 'Bills'],
-  ['other', 'Other']
+  ['food', 'Makan'],
+  ['transport', 'Transportasi'],
+  ['shopping', 'Belanja'],
+  ['fun', 'Hiburan'],
+  ['bills', 'Tagihan'],
+  ['other', 'Lainnya']
 ];
 
 export const CAT_LABEL = Object.fromEntries(CATEGORIES);
 
 export const TAGS = [
-  ['worth', 'Worth it'],
-  ['neutral', 'Meh'],
-  ['regret', 'Regret']
+  ['worth', 'Puas'],
+  ['neutral', 'Biasa'],
+  ['regret', 'Sesal']
 ];
 
 export const TAG_LABEL = Object.fromEntries(TAGS);
@@ -37,3 +37,10 @@ export const CAT_COLORS = {
   bills: '#CFB06B',
   other: '#9DA096'
 };
+
+/* Literasi keuangan — konstanta F4 (05-TASKS.md T3, 01-SPEC.md). */
+export const LITERACY_MIN_LESSONS_READ = 5; /* minimal materi dibaca sebelum post-test */
+export const LITERACY_DAYS_SINCE_PRE = 14; /* hari sejak pre-test sebelum post-test dibuka */
+export const LITERACY_COOLDOWN_DAYS = 14; /* jeda setelah "Nanti" / ajakan pre-test ditutup */
+export const LITERACY_LEVEL_PEMULA_MAX = 39; /* 0–39 Pemula */
+export const LITERACY_LEVEL_MENENGAH_MAX = 69; /* 40–69 Menengah, 70–100 Mahir */

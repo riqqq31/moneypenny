@@ -27,11 +27,11 @@ function calendarCell(mk, day, data, today) {
     dayLabel(key) +
     ': ' +
     (future
-      ? 'upcoming'
+      ? 'akan datang'
       : spent
-        ? 'spent ' + fmt(spent) + (over ? ', over allowance' : '')
-        : 'no spending') +
-    (isToday ? ', today' : '');
+        ? 'terpakai ' + fmt(spent) + (over ? ', lewat alokasi' : '')
+        : 'tanpa pengeluaran') +
+    (isToday ? ', hari ini' : '');
   td.appendChild(sr);
 
   const number = el('span', 'cal-d', String(day));
@@ -70,17 +70,17 @@ export function renderCalendar(host, mk, data) {
   const table = el('table', 'cal');
   const cap = el('caption', 'sr-only');
   cap.textContent =
-    'Spending by date, ' +
+    'Pengeluaran per tanggal, ' +
     monthLabel(mk) +
     '. ' +
     (data.allow === null
-      ? 'No monthly budget, so no daily allowance.'
-      : 'Daily allowance ' + fmt(data.allow) + ' rupiah.');
+      ? 'Tanpa budget bulanan, jadi tanpa alokasi harian.'
+      : 'Alokasi harian ' + fmt(data.allow) + ' rupiah.');
   table.appendChild(cap);
 
   const thead = el('thead');
   const headRow = el('tr');
-  ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].forEach((name) => {
+  ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'].forEach((name) => {
     const th = el('th');
     th.scope = 'col';
     th.setAttribute('aria-label', name);

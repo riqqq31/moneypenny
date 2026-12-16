@@ -63,8 +63,8 @@ export function renderDonut(host, legend, center, data) {
   });
 
   center.innerHTML = data.total
-    ? '<small>Rp spent</small><b>' + fmt(data.total) + '</b>'
-    : '<small>Rp spent</small><b>—</b>';
+    ? '<small>Rp terpakai</small><b>' + fmt(data.total) + '</b>'
+    : '<small>Rp terpakai</small><b>—</b>';
 
   rows.forEach((row) => {
     const li = el('li');

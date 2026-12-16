@@ -5,6 +5,8 @@ import { bindDataActions } from '../components/data.js';
 import { fitHp, renderHP } from '../components/hp.js';
 import { renderInsights } from '../components/insights.js';
 import { renderBoardToday, renderToday } from '../components/lines.js';
+import { renderLiteracyCard } from '../components/literacy-card.js';
+import { renderNoticeBanner } from '../ui/notice-banner.js';
 import { createWeekRail } from '../components/week.js';
 import { todayKey } from '../core/date.js';
 import { fmt } from '../core/format.js';
@@ -19,10 +21,12 @@ const rail = createWeekRail({
   selectedDay: queryDay() || todayKey(),
   onChange: () => renderToday({ lastAddedId: null, onEdit })
 });
+const cardHost = $('literacy-card');
+const bannerHost = $('notice-banner');
 
 /* The "added" flag survives the page navigation, then is consumed. */
 let lastAddedId = query('added') || null;
-let flash = query('deleted') ? 'Purchase deleted' : '';
+let flash = query('deleted') ? 'Pengeluaran dihapus' : '';
 
 function onEdit(id) {
   window.location.href = href('add.html', { id });
@@ -30,6 +34,8 @@ function onEdit(id) {
 
 function refresh() {
   renderHP();
+  renderNoticeBanner(bannerHost);
+  renderLiteracyCard(cardHost);
   renderBoardToday();
   renderToday({ lastAddedId, onEdit });
   renderInsights();
@@ -47,10 +53,10 @@ function focusBudget() {
 refresh();
 
 const deleted = query('deleted');
-if (deleted) flash = 'Purchase deleted';
+if (deleted) flash = 'Pengeluaran dihapus';
 if (lastAddedId) {
   const tx = db.transactions.find((t) => t.id === lastAddedId);
-  if (tx) flash = 'Purchase added, ' + fmt(tx.amount) + ' rupiah';
+  if (tx) flash = 'Pengeluaran ditambahkan, ' + fmt(tx.amount) + ' rupiah';
 }
 if (lastAddedId || deleted) setQuery({ added: null, deleted: null });
 lastAddedId = null;

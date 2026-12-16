@@ -12,7 +12,7 @@ const fromWeek = query('from') === 'week';
 const returnDay = queryDay() || todayKey();
 const backHref = fromWeek ? href('week.html', { day: returnDay }) : 'index.html';
 
-boot({ page: 'add', title: editId ? 'Edit purchase' : 'Add a purchase' });
+boot({ page: 'add', title: editId ? 'Ubah pengeluaran' : 'Tambah pengeluaran' });
 
 const back = $('add-back');
 if (back) back.href = backHref;

@@ -1,0 +1,9 @@
+/* Budget HP — micro-lesson card on the board. */
+
+/* ---------------- literacy-card ---------------- */
+
+.literacy-card{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin-top:12px;background:var(--board-warm)}
+.literacy-card h3{margin:0 0 6px 0;font:600 14px/1.4 var(--text);color:var(--chalk)}
+.literacy-card p{margin:0 0 10px 0;font:400 13px/1.5 var(--text);color:var(--dim)}
+.literacy-card-actions{display:flex;gap:8px;margin-top:8px}
+.literacy-card-actions .btn{flex:1}

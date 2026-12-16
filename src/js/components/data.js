@@ -17,7 +17,7 @@ export function exportJSON() {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  announce('Exported JSON');
+  announce('JSON diekspor');
 }
 
 /**
@@ -43,13 +43,13 @@ export function bindDataActions({ refresh }) {
     reader.onload = () => {
       try {
         const next = normalize(JSON.parse(String(reader.result)));
-        const ok = window.confirm('Replace everything in this browser with the imported file?');
+        const ok = window.confirm('Ganti semua data di browser ini dengan file yang diimpor?');
         if (!ok) return;
         replace(next);
-        announce('Import complete');
+        announce('Impor selesai');
         refresh();
       } catch {
-        window.alert('That file could not be read as a Budget HP backup.');
+        window.alert('File itu tidak bisa dibaca sebagai cadangan Budget HP.');
       }
       e.target.value = '';
     };

@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Budget HP — monthly budget as hit points</title>
-<meta name="description" content="Your monthly budget is a life bar. Spend under it and bank XP when the month closes; overspend and lose HP and your streak.">
+<title>Budget HP — budget bulanan sebagai HP</title>
+<meta name="description" content="Budget bulanan Anda adalah bar kehidupan. Belanja di bawahnya dan dapat XP saat bulan ditutup; lewat budget dan HP serta rentetan Anda berkurang.">
 <meta name="theme-color" content="#14150F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<noscript><p class="noscript"><b>Budget HP needs JavaScript.</b> Enable it to see your budget, purchases, and streak.</p></noscript>
+<a class="skip" href="#main">Lewati ke konten</a>
+<noscript><p class="noscript"><b>Budget HP butuh JavaScript.</b> Aktifkan untuk melihat budget, pengeluaran, dan rentetan Anda.</p></noscript>
 
 <!-- include:header -->
 
@@ -20,19 +20,19 @@
 
     <div class="hp">
       <div class="hp-head">
-        <h1 id="today-h" tabindex="-1">HP this month</h1>
+        <h1 id="today-h" tabindex="-1">HP bulan ini</h1>
         <span class="hp-date" id="hp-date"></span>
       </div>
       <p class="hp-num" id="hp-num" aria-live="polite" aria-atomic="true"><small>Rp</small><span>—</span></p>
-      <p class="hp-math" id="hp-math">Set this month’s budget to start.</p>
+      <p class="hp-math" id="hp-math">Atur budget bulan ini untuk mulai.</p>
 
-      <div class="bar" id="bar" role="img" aria-label="Monthly budget bar">
+      <div class="bar" id="bar" role="img" aria-label="Bar budget bulanan">
         <div class="bar-fill" id="bar-fill"></div>
         <div class="bar-edge" id="bar-edge"></div>
       </div>
       <div class="bar-scale">
         <span>0</span>
-        <span id="bar-spent">no spending yet</span>
+        <span id="bar-spent">belum ada pengeluaran</span>
         <span id="bar-budget"></span>
       </div>
 
@@ -41,27 +41,31 @@
       <p class="hp-note" id="hp-note"></p>
     </div>
 
+    <div id="notice-banner"></div>
+
+    <div id="literacy-card"></div>
+
     <div class="board-cta">
       <p class="board-today" id="board-today"></p>
-      <a class="btn primary board-add" id="board-add" href="add.html">Add purchase</a>
+      <a class="btn primary board-add" id="board-add" href="add.html">Tambah pengeluaran</a>
     </div>
 
-    <h2 class="lines-h">Today’s lines <span id="lines-count"></span></h2>
+    <h2 class="lines-h">Catatan hari ini <span id="lines-count"></span></h2>
     <ul class="lines" id="today-lines"></ul>
 
     <section class="insights" id="insights" aria-labelledby="insights-h">
-      <h2 id="insights-h">This month <span id="insights-month"></span></h2>
+      <h2 id="insights-h">Bulan ini <span id="insights-month"></span></h2>
       <p class="insights-note" id="insights-note"></p>
       <p class="insights-empty" id="insights-empty" hidden></p>
 
       <div class="charts" id="charts">
         <figure class="chart chart-line">
           <figcaption>
-            <span class="chart-title">Daily spend</span>
+            <span class="chart-title">Pengeluaran harian</span>
             <span class="chart-key">
-              <span class="k-spend">spend</span>
-              <span class="k-allow" id="line-allow">daily allowance</span>
-              <span class="k-over">over allowance</span>
+              <span class="k-spend">belanja</span>
+              <span class="k-allow" id="line-allow">alokasi harian</span>
+              <span class="k-over">lewat alokasi</span>
             </span>
           </figcaption>
           <div class="chart-body" id="chart-line"></div>
@@ -69,16 +73,16 @@
 
         <div class="chart-pair">
           <figure class="chart chart-donut">
-            <figcaption><span class="chart-title">By category</span></figcaption>
+            <figcaption><span class="chart-title">Per kategori</span></figcaption>
             <div class="donut-wrap">
               <div class="chart-body" id="chart-donut"></div>
               <p class="donut-center" id="donut-center" aria-hidden="true"></p>
             </div>
-            <ul class="donut-legend" id="donut-legend" aria-label="Spending by category"></ul>
+            <ul class="donut-legend" id="donut-legend" aria-label="Pengeluaran per kategori"></ul>
           </figure>
 
           <figure class="chart chart-cal">
-            <figcaption><span class="chart-title">Every day</span></figcaption>
+            <figcaption><span class="chart-title">Setiap hari</span></figcaption>
             <div class="chart-body cal-wrap" id="chart-calendar"></div>
           </figure>
         </div>
@@ -86,32 +90,32 @@
     </section>
 
     <div class="block" id="budget-block">
-      <h2 id="budget">Monthly budget</h2>
+      <h2 id="budget">Budget bulanan</h2>
       <form class="budget-form" id="budget-form" autocomplete="off">
         <label class="field field-amount">
-          <span>Budget for <em id="budget-month">this month</em></span>
-          <span class="field-wrap"><i>Rp</i><input name="budget" inputmode="numeric" pattern="[0-9.]*" placeholder="e.g. 3.100.000" aria-describedby="budget-error" required></span>
+          <span>Budget untuk <em id="budget-month">bulan ini</em></span>
+          <span class="field-wrap"><i>Rp</i><input name="budget" inputmode="numeric" pattern="[0-9.]*" placeholder="mis. 3.100.000" aria-describedby="budget-error" required></span>
         </label>
-        <button class="btn" type="submit">Save budget</button>
+        <button class="btn" type="submit">Simpan budget</button>
       </form>
       <p class="entry-error" id="budget-error" role="alert"></p>
       <p class="fine" id="budget-meta"></p>
     </div>
 
     <div class="block">
-      <h2>Your data</h2>
+      <h2>Data Anda</h2>
       <div class="data-actions">
-        <button class="btn quiet" type="button" id="export-btn">Export JSON</button>
-        <button class="btn quiet" type="button" id="import-btn">Import JSON</button>
+        <button class="btn quiet" type="button" id="export-btn">Ekspor JSON</button>
+        <button class="btn quiet" type="button" id="import-btn">Impor JSON</button>
         <input type="file" id="import-file" accept="application/json,.json" hidden>
       </div>
-      <p class="fine" id="data-note">Everything stays in this browser. Export is the only backup.</p>
+      <p class="fine" id="data-note">Semua data tersimpan di browser ini. Ekspor adalah satu-satunya cadangan.</p>
     </div>
 
   </section>
 
   <aside class="rail" aria-labelledby="week-h">
-    <h2 class="week-title" id="week-h">Last 7 days</h2>
+    <h2 class="week-title" id="week-h">7 hari terakhir</h2>
     <!-- include:week-rail -->
   </aside>
 </main>

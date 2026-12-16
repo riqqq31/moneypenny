@@ -11,7 +11,7 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
 .rail{display:none}
 
 @media (min-width:1024px){
-  .tabs{display:none}
+  .tabs{gap:18px}
   main{padding-top:26px}
   body.page-board main,
   body.page-add main{grid-template-columns:minmax(0,1fr) minmax(370px,430px);gap:0}
@@ -126,4 +126,10 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .cal .cal-d{font-size:10px}
   .cal .cal-amt{font-size:10px;margin-top:1px}
   .cal .cal-bar{left:2px;right:2px;bottom:2px}
+}
+
+/* The study page stays readable on wide screens. */
+body.page-belajar main{
+  max-width:640px;
+  margin:0 auto
 }
