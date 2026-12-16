@@ -145,3 +145,38 @@ export function postTestSyarat(db, today) {
   }
   return { allowed: missing.length === 0, missing };
 }
+
+/* Salinan acak (Fisher–Yates); array asli tidak diubah. `random` dari argumen
+   supaya urutannya bisa dites. Dipakai untuk mengacak soal dan pilihan. */
+export function shuffled(items, random = Math.random) {
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/* Tinjauan per soal setelah post-test: jawaban pengguna (indeks pilihan asli,
+   null kalau tidak tercatat), benar atau tidak, dan materi bertopik sama. */
+export function reviewAnswers(answers, questions, lessons) {
+  return questions.map((q) => {
+    const raw = answers ? answers[q.id] : undefined;
+    const n = Number(raw);
+    const chosen =
+      raw !== undefined &&
+      raw !== null &&
+      raw !== '' &&
+      Number.isInteger(n) &&
+      n >= 0 &&
+      n < q.options.length
+        ? n
+        : null;
+    return {
+      id: q.id,
+      chosen,
+      correct: chosen === q.answer,
+      lessons: lessons.filter((l) => l.topic === q.topic).map((l) => ({ id: l.id, title: l.title }))
+    };
+  });
+}

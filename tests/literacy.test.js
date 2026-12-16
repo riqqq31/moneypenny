@@ -6,7 +6,9 @@ import {
   reasonFor,
   computeScore,
   literacyLevel,
-  postTestSyarat
+  postTestSyarat,
+  shuffled,
+  reviewAnswers
 } from '../src/js/core/literacy.js';
 
 const TODAY = '2026-12-13'; // hari ke-13, bulan Desember (31 hari)
@@ -294,4 +296,73 @@ test('reasonFor mengembalikan alasan aturan yang masih cocok', () => {
 test('reasonFor kosong kalau aturan tidak lagi cocok', () => {
   const db = baseDb();
   assert.equal(reasonFor(db, 'dana-darurat', TODAY), '');
+});
+
+/* Urutan acak soal dan pilihan. */
+function seq(values) {
+  let i = 0;
+  return () => values[i++ % values.length];
+}
+
+test('shuffled tidak mengubah array asli dan memuat elemen yang sama', () => {
+  const items = [1, 2, 3, 4, 5];
+  const out = shuffled(items, seq([0.9, 0.1, 0.5, 0.3]));
+  assert.deepEqual(items, [1, 2, 3, 4, 5]);
+  assert.deepEqual([...out].sort(), [1, 2, 3, 4, 5]);
+});
+
+test('shuffled deterministik untuk random yang sama', () => {
+  const a = shuffled(['a', 'b', 'c', 'd'], seq([0.2, 0.7, 0.4]));
+  const b = shuffled(['a', 'b', 'c', 'd'], seq([0.2, 0.7, 0.4]));
+  assert.deepEqual(a, b);
+});
+
+test('shuffled dengan random 0 memutar urutan, bukan identitas', () => {
+  assert.deepEqual(
+    shuffled([1, 2, 3], () => 0),
+    [2, 3, 1]
+  );
+});
+
+test('shuffled aman untuk array kosong dan satu elemen', () => {
+  assert.deepEqual(shuffled([]), []);
+  assert.deepEqual(shuffled(['x']), ['x']);
+});
+
+/* Tinjauan jawaban post-test. */
+const RQ = [
+  { id: 'a', topic: 'tabungan', options: ['x', 'y', 'z'], answer: 1 },
+  { id: 'b', topic: 'utang', options: ['x', 'y'], answer: 0 }
+];
+const RL = [
+  { id: 'dana', topic: 'tabungan', title: 'Dana darurat' },
+  { id: 'pl', topic: 'utang', title: 'Paylater' }
+];
+
+test('reviewAnswers menandai benar dan salah serta materi bertopik sama', () => {
+  const r = reviewAnswers({ a: 1, b: 1 }, RQ, RL);
+  assert.deepEqual(r[0], {
+    id: 'a',
+    chosen: 1,
+    correct: true,
+    lessons: [{ id: 'dana', title: 'Dana darurat' }]
+  });
+  assert.equal(r[1].correct, false);
+  assert.equal(r[1].chosen, 1);
+  assert.deepEqual(r[1].lessons, [{ id: 'pl', title: 'Paylater' }]);
+});
+
+test('reviewAnswers: jawaban kosong, rusak, atau di luar pilihan jadi null', () => {
+  const r = reviewAnswers({ a: 'abc', b: 5 }, RQ, RL);
+  assert.equal(r[0].chosen, null);
+  assert.equal(r[0].correct, false);
+  assert.equal(r[1].chosen, null);
+  assert.deepEqual(
+    reviewAnswers(undefined, RQ, RL).map((x) => x.chosen),
+    [null, null]
+  );
+});
+
+test('reviewAnswers menerima indeks berupa string angka dari cadangan', () => {
+  assert.equal(reviewAnswers({ a: '1' }, RQ, RL)[0].correct, true);
 });

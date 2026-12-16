@@ -783,9 +783,11 @@ check(
 await cdp.goto('/belajar.html');
 const unlocked = await cdp.evaluate(`(() => ({
   readLinks: document.querySelectorAll('.study-card a').length,
+  listButtons: document.querySelectorAll('.study-card button').length,
   score: (document.querySelector('.study-score-value') || {}).textContent || ''
 }))()`);
 check('pre-test unlocks the lessons', unlocked.readLinks === 7, unlocked.readLinks);
+check('lesson list has no mark-as-read button', unlocked.listButtons === 0, unlocked.listButtons);
 check('list shows the pre-test score', unlocked.score.length > 0, unlocked.score);
 
 /* Materi yang sudah bersumber tidak lagi memakai label placeholder. */
@@ -945,6 +947,49 @@ check(
     storedPost.keys === 10,
   storedPost.keys
 );
+
+/* Post-test dengan jawaban tercatat: jawaban Anda, benar/salah, dan tautan materi. */
+await cdp.evaluate(`(() => {
+  const raw = JSON.parse(localStorage.getItem('budget-hp.v1'));
+  const answers = {};
+  for (let i = 1; i <= 10; i++) answers['q' + String(i).padStart(2, '0')] = 0;
+  raw.learning.post.answers = answers;
+  localStorage.setItem('budget-hp.v1', JSON.stringify(raw));
+  return true;
+})()`);
+await cdp.goto('/belajar.html?quiz=post');
+const reviewed = await cdp.evaluate(`(() => ({
+  mine: document.querySelectorAll('.study-answer-mine').length,
+  wrong: document.querySelectorAll('.study-answer-card.is-wrong').length,
+  right: document.querySelectorAll('.study-answer-card.is-right').length,
+  links: [...document.querySelectorAll('.study-answer-card.is-wrong .study-answer-lesson')]
+    .filter((a) => a.getAttribute('href').includes('id=')).length
+}))()`);
+check(
+  'post-test review shows your answer and right or wrong',
+  reviewed.mine === 10 && reviewed.wrong + reviewed.right === 10 && reviewed.wrong > 0,
+  reviewed
+);
+check(
+  'wrong answers link to a lesson on the same topic',
+  reviewed.links >= reviewed.wrong,
+  reviewed
+);
+
+/* Pilihan diacak, tapi nilai tiap input tetap indeks pilihan asli. */
+await cdp.evaluate(`(() => {
+  const raw = JSON.parse(localStorage.getItem('budget-hp.v1'));
+  raw.learning.post = null;
+  localStorage.setItem('budget-hp.v1', JSON.stringify(raw));
+  return true;
+})()`);
+await cdp.goto('/belajar.html?quiz=post');
+const shuffledForm =
+  await cdp.evaluate(`(() => [...document.querySelectorAll('.study-question')].every((q) => {
+  const values = [...q.querySelectorAll('input')].map((i) => Number(i.value)).sort((a, b) => a - b);
+  return values.length > 1 && values.every((v, i) => v === i);
+}))()`);
+check('shuffled options keep their original answer index', shuffledForm === true);
 
 /* Mobile layout: rail is off-canvas, tabs are the navigation. */
 await cdp.send('Emulation.setDeviceMetricsOverride', {

@@ -3,7 +3,13 @@
 import { db, commit } from '../core/store.js';
 import { LESSONS } from '../content/lessons.js';
 import { QUESTIONS } from '../content/quiz.js';
-import { computeScore, literacyLevel, postTestSyarat } from '../core/literacy.js';
+import {
+  computeScore,
+  literacyLevel,
+  postTestSyarat,
+  reviewAnswers,
+  shuffled
+} from '../core/literacy.js';
 import { questStatus, claimQuest } from '../core/quests.js';
 import {
   SIMULATOR_TENOR_MAX,
@@ -80,10 +86,12 @@ function renderQuizForm(kind) {
   const err = el('p', 'entry-error', 'Semua soal wajib dijawab sebelum submit.');
   err.hidden = true;
 
-  QUESTIONS.forEach((q) => {
+  /* Soal dan pilihan diacak tiap kali dibuka, supaya kenaikan skor post-test
+     tidak datang dari hafal posisi. Nilai input tetap indeks pilihan asli. */
+  shuffled(QUESTIONS).forEach((q) => {
     const field = el('div', 'study-question');
     field.appendChild(el('p', null, q.text));
-    q.options.forEach((opt, i) => {
+    shuffled(q.options.map((opt, i) => ({ opt, i }))).forEach(({ opt, i }) => {
       const label = el('label', 'study-option');
       const input = document.createElement('input');
       input.type = 'radio';
@@ -163,13 +171,31 @@ function renderQuizResult(kind, result) {
     }
     root.appendChild(cmp);
     root.appendChild(el('h2', null, 'Kunci jawaban'));
-    QUESTIONS.forEach((q) => {
-      const card = el('div', 'study-answer-card');
+    const answers = db.learning.post ? db.learning.post.answers : null;
+    const review = reviewAnswers(answers, QUESTIONS, LESSONS);
+    QUESTIONS.forEach((q, idx) => {
+      const r = review[idx];
+      const card = el('div', 'study-answer-card' + (r.correct ? ' is-right' : ' is-wrong'));
       card.appendChild(el('p', 'study-answer-text', q.text));
+      if (r.chosen !== null) {
+        const mine = el('p', 'study-answer-mine');
+        mine.appendChild(el('b', null, 'Jawaban Anda: '));
+        mine.appendChild(el('span', null, q.options[r.chosen]));
+        mine.appendChild(el('span', 'study-answer-mark', r.correct ? ' · Benar' : ' · Salah'));
+        card.appendChild(mine);
+      }
       const right = el('p', 'study-answer-right');
       right.appendChild(el('b', null, 'Jawaban benar: '));
       right.appendChild(el('span', null, q.options[q.answer]));
       card.appendChild(right);
+      /* Jawaban salah diarahkan ke materi bertopik sama untuk dibaca ulang. */
+      if (!r.correct) {
+        r.lessons.forEach((l) => {
+          const link = el('a', 'study-answer-lesson', `Baca ulang: ${l.title}`);
+          link.href = href('belajar.html', { id: l.id });
+          card.appendChild(link);
+        });
+      }
       root.appendChild(card);
     });
   } else {
@@ -460,16 +486,12 @@ function renderList() {
     const readAt = lessonsMap[lesson.id]?.readAt;
     info.appendChild(el('span', 'study-status', readAt ? 'Dibaca' : 'Belum dibaca'));
 
+    /* "Selesai baca" hanya ada di halaman baca, supaya syarat post-test
+       (jumlah materi dibaca) tidak bisa dipenuhi tanpa membuka materinya. */
     const actions = el('div', 'study-card-actions');
     const readBtn = el('a', 'btn', 'Baca');
     readBtn.href = href('belajar.html', { id: lesson.id });
     actions.appendChild(readBtn);
-
-    if (!readAt) {
-      const done = el('button', 'btn primary', 'Selesai baca');
-      done.addEventListener('click', () => markRead(lesson.id));
-      actions.appendChild(done);
-    }
 
     card.appendChild(actions);
     list.appendChild(card);
