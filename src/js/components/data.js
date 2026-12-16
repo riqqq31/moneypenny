@@ -25,12 +25,10 @@ export function exportJSON() {
  */
 export function bindDataActions({ refresh }) {
   const exportBtn = $('export-btn');
-  const footExport = $('foot-export');
   const importBtn = $('import-btn');
   const importFile = $('import-file');
 
   if (exportBtn) exportBtn.addEventListener('click', exportJSON);
-  if (footExport) footExport.addEventListener('click', exportJSON);
   if (!importBtn || !importFile) return;
 
   importBtn.addEventListener('click', () => importFile.click());

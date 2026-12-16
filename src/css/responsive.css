@@ -16,6 +16,9 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   body.page-board main,
   body.page-add main{grid-template-columns:minmax(0,1fr) minmax(370px,430px);gap:0}
   .rail{display:block;border-left:1px solid var(--rule);padding-left:44px;margin-left:44px}
+  /* The rail follows the scroll so the right column is not empty beside the charts;
+     it scrolls on its own above the fixed footer when a day holds many purchases. */
+  .rail{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 120px);overflow-y:auto}
   .strip{gap:5px}
 }
 
@@ -27,7 +30,7 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .stat b{font-size:19px}
   .stat i{font-size:11px}
   .foot{gap:10px}
-  .foot-btn{font-size:10px;letter-spacing:.1em}
+  .foot-btn{font-size:11px;letter-spacing:.1em}
   .foot-add{padding:10px 8px}
 }
 
@@ -52,7 +55,6 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .foot-add{padding:10px 12px;letter-spacing:.14em}
   .foot-meta{display:none}
   .hp-num{font-size:var(--hp-size,clamp(54px,17vw,84px))}
-  .board-add{min-height:56px}
   .ramp{display:none}
   .hp-zone{display:block;margin-top:9px}
   .entry-grid{gap:14px}
@@ -97,6 +99,18 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .field-amount input{font-size:clamp(26px,7vw,32px)}
 }
 
+/* Entry form: amount, note and date share one row; chips wrap in a single line. */
+@media (min-width:720px){
+  .entry-grid{
+    grid-template-columns:1.1fr 1.7fr .9fr;gap:16px 20px;align-items:end;
+    grid-template-areas:
+      "amount note date"
+      "cat    cat  cat";
+  }
+  .field-amount input{font-size:26px}
+  .chips{display:flex;flex-wrap:wrap}
+}
+
 @media (min-width:720px) and (max-width:1023px){
   .chart-pair{grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:28px;align-items:start}
 }
@@ -122,9 +136,8 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
   .donut-center b{font-size:17px}
   .cal td{height:44px;padding:4px 1px 8px}
   .cal td.is-today{padding-top:3px}
-  .cal th{padding-bottom:5px;font-size:10px;letter-spacing:.1em}
-  .cal .cal-d{font-size:10px}
-  .cal .cal-amt{font-size:10px;margin-top:1px}
+  .cal th{padding-bottom:5px;letter-spacing:.1em}
+  .cal .cal-amt{margin-top:1px}
   .cal .cal-bar{left:2px;right:2px;bottom:2px}
 }
 
@@ -132,4 +145,10 @@ body.page-week main{width:100%;max-width:960px;margin:0 auto}
 body.page-belajar main{
   max-width:640px;
   margin:0 auto
+}
+
+/* Reduced motion stays last so it overrides every transition above. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
 }

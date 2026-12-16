@@ -242,7 +242,8 @@ const board = await cdp.evaluate(`(() => {
     banner: (() => {
       const el = document.querySelector('#notice-banner .notice-banner');
       return { shown: !!el, text: el ? el.textContent : '' };
-    })()
+    })(),
+    cardWithBanner: !!document.querySelector('#literacy-card .literacy-card')
   };
 })()`);
 
@@ -273,6 +274,7 @@ check(
   board.banner.shown && board.banner.text.includes('tanpa tag'),
   board.banner.text
 );
+check('board hides the literacy card while a notice shows', board.cardWithBanner === false);
 
 /* Close the notice: it stays hidden for the rest of the day. */
 await cdp.evaluate(`document.querySelector('#notice-banner .notice-banner button').click()`);
@@ -280,6 +282,7 @@ await sleep(120);
 const noticeClosed = await cdp.evaluate(`(() => ({
   hidden: document.querySelector('#notice-banner').hidden,
   count: document.querySelectorAll('#notice-banner .notice-banner').length,
+  card: !!document.querySelector('#literacy-card .literacy-card'),
   last: JSON.parse(localStorage.getItem('budget-hp.v1')).notif.last
 }))()`);
 check(
@@ -287,6 +290,7 @@ check(
   noticeClosed.hidden && noticeClosed.count === 0 && noticeClosed.last.dismissed === true,
   noticeClosed
 );
+check('closing the notice brings in the literacy card', noticeClosed.card === true);
 
 /* Add flow. */
 await cdp.goto('/add.html');

@@ -8,7 +8,7 @@
 .study-header h1{margin:0;font:500 20px/1.2 var(--display);letter-spacing:.04em}
 
 .study-score{display:flex;align-items:baseline;gap:7px}
-.study-score-label{font:500 10px/1.4 var(--display);letter-spacing:.14em;
+.study-score-label{font:500 11px/1.4 var(--display);letter-spacing:.14em;
                    text-transform:uppercase;color:var(--dim)}
 .study-score-value{font:500 18px/1 var(--display);letter-spacing:.02em;color:var(--chalk);
                    font-variant-numeric:tabular-nums}
@@ -30,18 +30,17 @@
             gap:10px 16px;padding:12px 0;border-bottom:1px dashed var(--rule)}
 .study-card-info{display:flex;flex-direction:column;gap:5px;min-width:0}
 .study-card-info h3{margin:0;font:600 15px/1.35 var(--text);color:var(--chalk)}
-.study-status{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+.study-status{font:500 11px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
               color:var(--dim)}
 .study-placeholder{align-self:flex-start;border:1px solid rgba(232,179,58,.45);
-                   color:var(--amber);font:500 10px/1.4 var(--display);letter-spacing:.1em;
+                   color:var(--amber);font:500 11px/1.4 var(--display);letter-spacing:.1em;
                    text-transform:uppercase;padding:3px 6px}
 
 .study-card-actions{display:flex;gap:8px}
 .study-card-actions .btn,.study-post .btn{display:inline-flex;align-items:center;
                                           justify-content:center;text-decoration:none}
 .study-card-actions .btn{min-width:96px}
-.study-card-actions .btn:disabled,.study-quiz .btn:disabled{opacity:.45;cursor:not-allowed}
-.study-card-actions .btn:disabled:hover{background:none;border-color:var(--control-line)}
+.study-quiz .btn:disabled{opacity:.45;cursor:not-allowed}
 
 .study-quiz{margin-top:18px;display:flex;flex-direction:column;gap:2px}
 .study-question{padding:14px 0;border-bottom:1px dashed var(--rule)}
@@ -81,14 +80,12 @@
 .study-quest-info{display:flex;flex-direction:column;gap:4px;min-width:0}
 .study-quest-info h3{margin:0;font:600 15px/1.35 var(--text);color:var(--chalk)}
 .study-quest-rule{margin:0;font:400 12px/1.45 var(--text);color:var(--dim)}
-.study-quest-status{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+.study-quest-status{font:500 11px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
                    color:var(--dim)}
 .study-quest-actions{display:flex;align-items:center;gap:10px}
 .study-quest-xp{font:500 11px/1.4 var(--display);letter-spacing:.08em;color:var(--amber);
                 font-variant-numeric:tabular-nums}
 .study-quest-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-width:86px}
-.study-quest-actions .btn:disabled{opacity:.45;cursor:not-allowed}
-.study-quest-actions .btn:disabled:hover{background:none;border-color:var(--control-line)}
 
 .study-tool-link{display:inline-flex;align-items:center;justify-content:center;
                 text-decoration:none;margin:4px 0 14px}
@@ -130,7 +127,7 @@
 .sim-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
                  gap:12px 18px}
 .sim-stat{display:flex;flex-direction:column;gap:3px}
-.sim-stat span{font:500 10px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
+.sim-stat span{font:500 11px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;
                color:var(--dim)}
 .sim-stat b{font:500 18px/1.2 var(--display);color:var(--chalk);font-variant-numeric:tabular-nums}
 .sim-back{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
