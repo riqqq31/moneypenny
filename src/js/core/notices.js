@@ -1,11 +1,6 @@
 /* Budget HP — aturan notifikasi in-app (F5).
    Fungsi murni: semua data yang dibaca datang dari argumen, tidak mengimpor store/UI. */
-import {
-  budgetFor,
-  hpThisMonth,
-  spendInMonth,
-  spendOn
-} from './rules.js';
+import { budgetFor, hpThisMonth, spendInMonth, spendOn } from './rules.js';
 import {
   addDays,
   dateKey,
@@ -29,13 +24,10 @@ const QUEST_IDS = ['no-spend', 'review-tags', 'sisihkan-10', 'cek-langganan'];
 
 const NOTICE_TEXT = {
   hp: 'Sisa HP Anda menipis. Kurangi pengeluaran non-esensial hari ini.',
-  jatah:
-    'Belanja hari ini melebihi alokasi harian. Pertimbangkan menunda pembelian non-esensial.',
+  jatah: 'Belanja hari ini melebihi alokasi harian. Pertimbangkan menunda pembelian non-esensial.',
   streak: 'Rentetan Anda masih aktif, tetapi HP menipis. Jaga konsistensi.',
-  'akhir-bulan':
-    'Bulan ini hampir berakhir. Selesaikan catatan pengeluaran sebelum reset bulan.',
-  review:
-    'Ada transaksi tanpa tag dalam 7 hari terakhir. Beri tag agar laporan lebih akurat.',
+  'akhir-bulan': 'Bulan ini hampir berakhir. Selesaikan catatan pengeluaran sebelum reset bulan.',
+  review: 'Ada transaksi tanpa tag dalam 7 hari terakhir. Beri tag agar laporan lebih akurat.',
   quest: 'Akhir pekan! Selesaikan misi mingguan untuk hadiah XP.',
   harian: 'Belum mencatat pengeluaran hari ini. Catat untuk mengawasi keuangan.'
 };

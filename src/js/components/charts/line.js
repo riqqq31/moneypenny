@@ -16,7 +16,8 @@ function lineSummary(mk, data, last) {
     ' transaksi dengan total ' +
     fmt(data.total) +
     ' rupiah.';
-  if (data.peakDay) s += ' Hari tertinggi ' + data.peakDay + ' sebesar ' + fmt(data.peak) + ' rupiah.';
+  if (data.peakDay)
+    s += ' Hari tertinggi ' + data.peakDay + ' sebesar ' + fmt(data.peak) + ' rupiah.';
   if (data.allow !== null) s += ' Alokasi harian ' + fmt(data.allow) + ' rupiah.';
   if (data.over) s += ' ' + data.over + ' hari lewat alokasi.';
   return s;

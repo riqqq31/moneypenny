@@ -37,7 +37,9 @@ syncAddLink();
 const added = query('added');
 if (added) {
   const tx = db.transactions.find((t) => t.id === added);
-  announce(tx ? 'Pengeluaran ditambahkan, ' + fmt(tx.amount) + ' rupiah' : 'Pengeluaran ditambahkan');
+  announce(
+    tx ? 'Pengeluaran ditambahkan, ' + fmt(tx.amount) + ' rupiah' : 'Pengeluaran ditambahkan'
+  );
   setQuery({ added: null });
 }
 

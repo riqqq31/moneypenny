@@ -101,19 +101,12 @@ export function renderInsights() {
 }
 
 function summary(mk, data) {
-  const bits = [
-    '<b>' + data.count + '</b> transaksi',
-    '<b>' + fmt(data.total) + '</b> terpakai'
-  ];
+  const bits = ['<b>' + data.count + '</b> transaksi', '<b>' + fmt(data.total) + '</b> terpakai'];
   if (data.peakDay) {
     bits.push('tertinggi <b>' + fmt(data.peak) + '</b> pada ' + data.peakDay + ' ' + monthName(mk));
   }
   if (data.over) {
-    bits.push(
-      '<span class="bad">' +
-        data.over +
-        ' hari lewat alokasi</span>'
-    );
+    bits.push('<span class="bad">' + data.over + ' hari lewat alokasi</span>');
   }
   if (data.allow === null) bits.push('tanpa budget, jadi tanpa alokasi');
   return bits.join(' · ');
@@ -136,5 +129,7 @@ function emptyState(mk, data, ledger) {
     ? 'Belum ada pengeluaran di ' +
         monthLabel(mk) +
         '. <b>Atur budget</b> dan tambah pengeluaran untuk mengisi grafik ini.'
-    : 'Belum ada pengeluaran di ' + monthLabel(mk) + '. <b>Tambah pengeluaran</b> dan grafik akan terisi.';
+    : 'Belum ada pengeluaran di ' +
+        monthLabel(mk) +
+        '. <b>Tambah pengeluaran</b> dan grafik akan terisi.';
 }

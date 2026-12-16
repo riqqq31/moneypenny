@@ -1,7 +1,7 @@
 /* Budget HP — single source of truth for names, keys and vocabularies. */
 
 /* The one place the display name lives. UI, title and export all read it. */
-export const APP_NAME = 'Budget HP';
+export const APP_NAME = 'moneytalk';
 
 /* Stable storage id, deliberately independent of APP_NAME. */
 export const STORAGE_KEY = 'budget-hp.v1';

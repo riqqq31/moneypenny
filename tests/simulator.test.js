@@ -63,9 +63,7 @@ test('bunga 0 valid dan selisih dari harga tunai hanya biaya admin', () => {
 test('bunga desimal dan batas tenor 1–24 diterima', () => {
   const min = simulateInstallment(valid({ tenor: SIMULATOR_TENOR_MIN }));
   assert.equal(min.ok, true);
-  const max = simulateInstallment(
-    valid({ tenor: SIMULATOR_TENOR_MAX, monthlyRate: 1.5 })
-  );
+  const max = simulateInstallment(valid({ tenor: SIMULATOR_TENOR_MAX, monthlyRate: 1.5 }));
   assert.equal(max.ok, true);
   assert.equal(max.interest, 1000000 * 0.015 * SIMULATOR_TENOR_MAX);
 });

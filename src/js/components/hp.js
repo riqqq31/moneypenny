@@ -37,7 +37,10 @@ export function renderHP() {
     $('bar-spent').classList.remove('bad');
     bar.classList.remove('over');
     bar.classList.add('is-unset');
-    bar.setAttribute('aria-label', 'Bar budget bulanan. Budget belum diatur untuk ' + monthLabel(mk) + '.');
+    bar.setAttribute(
+      'aria-label',
+      'Bar budget bulanan. Budget belum diatur untuk ' + monthLabel(mk) + '.'
+    );
     fill.style.width = '0%';
     edge.style.left = '0%';
     note.innerHTML = 'Atur budget bulan ini di bawah dan bar langsung terisi.';

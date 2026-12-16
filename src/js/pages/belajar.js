@@ -268,12 +268,7 @@ function profileForm({ title, note, submitText, cancelText, current, onSave, onC
   }
 
   addQuestion('Sumber uang', 'profile-source', PROFILE_SOURCES, current && current.source);
-  addQuestion(
-    'Tempat tinggal',
-    'profile-housing',
-    PROFILE_HOUSINGS,
-    current && current.housing
-  );
+  addQuestion('Tempat tinggal', 'profile-housing', PROFILE_HOUSINGS, current && current.housing);
   form.appendChild(err);
 
   const actions = el('div', 'profile-actions');
@@ -376,7 +371,11 @@ function renderProfileSection() {
     box.appendChild(edit);
   } else {
     box.appendChild(
-      el('p', 'study-profile-note', 'Belum diisi. Isi profil untuk mengurutkan materi yang relevan.')
+      el(
+        'p',
+        'study-profile-note',
+        'Belum diisi. Isi profil untuk mengurutkan materi yang relevan.'
+      )
     );
     const fill = el('button', 'btn', 'Isi profil');
     fill.type = 'button';
@@ -508,7 +507,9 @@ function renderList() {
 }
 
 function parseNumberInput(value) {
-  const raw = String(value || '').trim().replace(',', '.');
+  const raw = String(value || '')
+    .trim()
+    .replace(',', '.');
   return raw === '' ? NaN : Number(raw);
 }
 
@@ -604,16 +605,12 @@ function renderSimulator() {
   admin.addEventListener('input', () => formatAmountInput(admin));
 
   grid.appendChild(simField('Harga (Rp)', price));
-  grid.appendChild(
-    simField(`Tenor (bulan, ${SIMULATOR_TENOR_MIN}–${SIMULATOR_TENOR_MAX})`, tenor)
-  );
+  grid.appendChild(simField(`Tenor (bulan, ${SIMULATOR_TENOR_MIN}–${SIMULATOR_TENOR_MAX})`, tenor));
   grid.appendChild(simField('Bunga flat per bulan (%)', rate));
   grid.appendChild(simField('Biaya admin (sekali, Rp)', admin));
   form.appendChild(grid);
 
-  form.appendChild(
-    el('p', 'sim-hint', 'Bunga diisi sendiri; tidak ada angka default.')
-  );
+  form.appendChild(el('p', 'sim-hint', 'Bunga diisi sendiri; tidak ada angka default.'));
 
   const submit = el('button', 'btn primary', 'Hitung cicilan');
   submit.type = 'submit';

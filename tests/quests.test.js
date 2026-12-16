@@ -1,13 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import {
-  QUESTS,
-  QUEST_XP,
-  claimQuest,
-  questStatus,
-  weekKey
-} from '../src/js/core/quests.js';
+import { QUESTS, QUEST_XP, claimQuest, questStatus, weekKey } from '../src/js/core/quests.js';
 
 function dbWith(overrides = {}) {
   return {
@@ -15,9 +9,23 @@ function dbWith(overrides = {}) {
     settings: { startDate: '2026-12-01', budgets: { '2026-12': 5000000 } },
     transactions: [],
     game: { xp: 0, streak: 0, longestStreak: 0, lastProcessedMonth: '2026-11' },
-    learning: { pre: null, post: null, lessons: {}, lastShownDate: null, preInviteDismissedAt: null },
+    learning: {
+      pre: null,
+      post: null,
+      lessons: {},
+      lastShownDate: null,
+      preInviteDismissedAt: null
+    },
     notif: {
-      enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+      enabled: {
+        hp: true,
+        jatah: true,
+        streak: true,
+        'akhir-bulan': true,
+        review: true,
+        quest: true,
+        harian: true
+      },
       hpThresholds: [50, 20, 0],
       reminderTime: '20:00',
       shown: {},

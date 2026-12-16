@@ -18,9 +18,23 @@ function dbWith(transactions = []) {
     settings: { startDate: '2026-10-01', budgets: { '2026-12': 5000000 } },
     transactions,
     game: { xp: 0, streak: 0, longestStreak: 0, lastProcessedMonth: '2026-11' },
-    learning: { pre: null, post: null, lessons: {}, lastShownDate: null, preInviteDismissedAt: null },
+    learning: {
+      pre: null,
+      post: null,
+      lessons: {},
+      lastShownDate: null,
+      preInviteDismissedAt: null
+    },
     notif: {
-      enabled: { hp: true, jatah: true, streak: true, 'akhir-bulan': true, review: true, quest: true, harian: true },
+      enabled: {
+        hp: true,
+        jatah: true,
+        streak: true,
+        'akhir-bulan': true,
+        review: true,
+        quest: true,
+        harian: true
+      },
       hpThresholds: [50, 20, 0],
       reminderTime: '20:00',
       shown: {},
@@ -53,7 +67,7 @@ test('5 transaksi bertag siap; transaksi tanpa tag dan di luar jendela diabaikan
     tx('2026-12-11', 400000, 'neutral', 'food'),
     tx('2026-12-10', 400000, 'worth', 'food'),
     tx('2026-12-09', 100000, 'regret', 'food'),
-    tx('2026-12-14', 999000, null, 'food'), /* tanpa tag: diabaikan */
+    tx('2026-12-14', 999000, null, 'food') /* tanpa tag: diabaikan */,
     tx('2026-11-17', 999000, 'regret', 'food') /* di luar jendela 28 hari */
   ]);
   const res = coachInsights(db, TODAY);
@@ -72,7 +86,7 @@ test('5 transaksi bertag siap; transaksi tanpa tag dan di luar jendela diabaikan
 
 test('insight 1: kategori dengan porsi regret terbesar, minimal 2 transaksi regret', () => {
   const db = dbWith([
-    tx('2026-12-14', 500000, 'regret', 'food'), /* hanya 1 regret → tidak memenuhi syarat */
+    tx('2026-12-14', 500000, 'regret', 'food') /* hanya 1 regret → tidak memenuhi syarat */,
     tx('2026-12-14', 100000, 'regret', 'shopping'),
     tx('2026-12-12', 100000, 'regret', 'shopping'),
     tx('2026-12-12', 50000, 'regret', 'fun'),
@@ -99,7 +113,10 @@ test('insight 1 tidak muncul kalau tidak ada kategori dengan minimal 2 transaksi
     tx('2026-12-15', 100000, 'worth', 'bills')
   ]);
   const res = coachInsights(db, TODAY);
-  assert.equal(res.insights.some((i) => i.id === 'top-category'), false);
+  assert.equal(
+    res.insights.some((i) => i.id === 'top-category'),
+    false
+  );
   assert.equal(res.insights[0].id, 'regret-share');
 });
 
@@ -122,12 +139,12 @@ test('insight 2: porsi nominal regret dari total belanja bertag', () => {
 test('insight 3: akhir pekan vs hari kerja, tampil kalau beda ≥ 20 poin', () => {
   /* Akhir pekan: 2/5 regret = 40%. Hari kerja: 1/5 regret = 20%. Beda 20 poin. */
   const db = dbWith([
-    tx('2026-12-12', 10000, 'regret', 'shopping'), /* Sabtu */
-    tx('2026-12-13', 10000, 'regret', 'food'), /* Minggu */
+    tx('2026-12-12', 10000, 'regret', 'shopping') /* Sabtu */,
+    tx('2026-12-13', 10000, 'regret', 'food') /* Minggu */,
     tx('2026-12-12', 10000, 'worth', 'fun'),
     tx('2026-12-13', 10000, 'worth', 'fun'),
     tx('2026-12-12', 10000, 'neutral', 'fun'),
-    tx('2026-12-14', 10000, 'regret', 'bills'), /* Senin */
+    tx('2026-12-14', 10000, 'regret', 'bills') /* Senin */,
     tx('2026-12-15', 10000, 'worth', 'food'),
     tx('2026-12-11', 10000, 'worth', 'food'),
     tx('2026-12-10', 10000, 'neutral', 'food'),
@@ -156,7 +173,10 @@ test('insight 3 tidak muncul kalau beda < 20 poin atau salah satu bucket kosong'
     tx('2026-12-10', 10000, 'worth', 'fun'),
     tx('2026-12-09', 10000, 'neutral', 'fun')
   ]);
-  assert.equal(coachInsights(same, TODAY).insights.some((i) => i.id === 'weekend-diff'), false);
+  assert.equal(
+    coachInsights(same, TODAY).insights.some((i) => i.id === 'weekend-diff'),
+    false
+  );
 
   const noWeekend = dbWith([
     tx('2026-12-14', 10000, 'regret', 'shopping'),
@@ -165,7 +185,10 @@ test('insight 3 tidak muncul kalau beda < 20 poin atau salah satu bucket kosong'
     tx('2026-12-10', 10000, 'worth', 'fun'),
     tx('2026-12-09', 10000, 'neutral', 'fun')
   ]);
-  assert.equal(coachInsights(noWeekend, TODAY).insights.some((i) => i.id === 'weekend-diff'), false);
+  assert.equal(
+    coachInsights(noWeekend, TODAY).insights.some((i) => i.id === 'weekend-diff'),
+    false
+  );
 });
 
 test('insight 4: tren persentase regret vs 28 hari sebelumnya', () => {
@@ -204,7 +227,10 @@ test('insight 4 tidak muncul kalau periode sebelumnya kurang dari 5 bertag', () 
     tx('2026-11-13', 10000, 'neutral', 'other'),
     tx('2026-11-12', 10000, 'worth', 'other')
   ]);
-  assert.equal(coachInsights(db, TODAY).insights.some((i) => i.id === 'trend'), false);
+  assert.equal(
+    coachInsights(db, TODAY).insights.some((i) => i.id === 'trend'),
+    false
+  );
 });
 
 test('maksimal 3 insight, urut, dan tiap insight punya saran placeholder', () => {
