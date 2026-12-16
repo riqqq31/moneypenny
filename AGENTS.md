@@ -30,4 +30,4 @@ Daftar "Di luar scope" di 01-SPEC.md hanya berlaku untuk Fase 1.
 3. Kasih rencana singkat (file yang diubah) sebelum edit.
 4. Perubahan sekecil mungkin. Jangan refactor di luar task.
 5. Selesai = `npm test`, `npm run lint`, `npm run build` lulus. Laporkan hasil aslinya.
-6. Jangan `git push`. Commit hanya kalau diminta.
+6. Jangan push tanpa diminta. Commit hanya kalau diminta.
