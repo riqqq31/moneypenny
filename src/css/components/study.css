@@ -92,6 +92,11 @@
                 font-variant-numeric:tabular-nums}
 .study-quest-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-width:86px}
 
+.study-sources{margin:18px 0 6px;border-top:1px dashed var(--rule);padding-top:12px}
+.study-sources summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font:500 11px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.study-sources summary:hover{color:var(--chalk)}
+.study-sources ol{margin:6px 0 0;padding-left:20px}
+.study-sources li{margin:0 0 8px;font:400 13px/1.5 var(--text);color:var(--dim);overflow-wrap:anywhere}
 .study-tool-link{display:inline-flex;align-items:center;justify-content:center;
                 text-decoration:none;margin:4px 0 14px}
 

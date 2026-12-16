@@ -1,6 +1,6 @@
 /* Budget HP — konten literasi mahasiswa.
    Ringkasan diambil dari artikel jurnal dan dokumen OJK di folder materi/.
-   Kutipan lengkap disimpan di properti source; belum ditampilkan di UI. */
+   Kutipan lengkap disimpan di properti source dan tampil di bagian "Sumber" halaman baca. */
 export const LESSONS = [
   {
     id: 'dana-darurat',
