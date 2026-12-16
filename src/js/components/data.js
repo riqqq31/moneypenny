@@ -49,7 +49,7 @@ export function bindDataActions({ refresh }) {
         announce('Impor selesai');
         refresh();
       } catch {
-        window.alert('File itu tidak bisa dibaca sebagai cadangan Budget HP.');
+        window.alert('File itu tidak bisa dibaca sebagai cadangan moneytalk.');
       }
       e.target.value = '';
     };
